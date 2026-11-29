@@ -7,6 +7,7 @@ import {
   PanelSection,
   QuizCarousel,
   SidePanel,
+  Term,
 } from "@/components";
 import type { QuizCard } from "@/components";
 
@@ -122,6 +123,34 @@ export default function Concept02() {
                 <div style={{ fontSize: 12, lineHeight: 1.5, color: "var(--sd-muted)" }}>{p.desc}</div>
               </div>
             ))}
+          </div>
+
+          <div className="sd-prose">
+            <p>Picture a group of 10 people in a running race. The rule: they can only cross the finish line together, so the group always moves at the pace of its slowest runner.</p>
+          </div>
+
+          <div style={{ background: "var(--sd-surface2)", border: "1px solid var(--sd-border)", borderRadius: 10, padding: "6px 16px", marginBottom: 16 }}>
+            {[
+              { label: "p50", color: "var(--sd-green)", group: "Everyone runs 5 min/km", body: "The group keeps 5 min/km. This is a normal day, nobody is holding anyone back." },
+              { label: "p95", color: "var(--sd-amber)", group: "8 run 5 min/km, 2 run 6 min/km", body: "The group drops to 6 min/km. The two slower runners cost a little, but the pace is still fine. That is why p95 is a good everyday metric: it shows the slowdown most people actually feel, and it is still acceptable." },
+              { label: "p99", color: "var(--sd-red)", group: "9 run 5 min/km, 1 runs 10 min/km", body: "The group drops to 10 min/km, twice as slow, because of one person. That is the 1%: rare, but when everyone has to wait for them, they decide the whole group’s time." },
+            ].map((r, i) => (
+              <div key={r.label} style={{ display: "flex", gap: 14, alignItems: "baseline", padding: "10px 0", borderTop: i ? "1px solid var(--sd-border)" : "none" }}>
+                <div style={{ minWidth: 40, fontSize: 14, fontWeight: 800, color: r.color }}>{r.label}</div>
+                <div style={{ fontSize: 12, lineHeight: 1.6, color: "var(--sd-muted)" }}>
+                  <strong className="sd-strong">{r.group}.</strong> {r.body}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="sd-prose">
+            <p>A web page is that group. One page load waits on many backend calls, and it can only finish when the slowest call is done. That is why p95 tells you how most users feel, and p99 is where you set your{" "}
+              <Term label="SLA">
+                Service Level Agreement: the promise you make about how fast or available your service will be, for example “99% of requests finish under 300ms”. Break it and users notice, and paying customers can ask for money back.
+              </Term>
+              .
+            </p>
           </div>
 
           <div style={{ background: "var(--sd-surface)", border: "1px solid var(--sd-border)", borderRadius: 12, padding: "28px 24px 22px", marginBottom: 16 }}>

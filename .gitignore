@@ -44,9 +44,17 @@ next-env.d.ts
 /TODO.md
 /CONCEPTS.md
 /REQUIREMENTS.md
+/.github/workflows/linkedin-post.yml
+/scripts/create-linkedin-issue.mjs
 
-# local agent config — never committed
-.claude/
+# agent config: shared agents, rules and /ship are tracked; personal settings, memory and skills stay local
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+!.claude/rules/
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/ship/
 
 # storybook
 /storybook-static

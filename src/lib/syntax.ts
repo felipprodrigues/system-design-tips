@@ -70,19 +70,44 @@ const CSS = new RegExp(
 const JS_CLASSES = ["comment", "string", "tag", "keyword", "number", "fn"];
 const CSS_CLASSES = ["comment", "string", "keyword", "prop", "number"];
 
-function tokenise(code: string, pattern: RegExp, classes: string[]) {
-  let out = "";
+export type TokenKind = "comment" | "string" | "tag" | "keyword" | "number" | "fn";
+export type Token = { text: string; kind?: TokenKind };
+
+function scan(code: string, pattern: RegExp, classes: string[]) {
+  const out: { text: string; kind?: string }[] = [];
   let last = 0;
 
   for (const match of code.matchAll(pattern)) {
     const group = match.slice(1).findIndex((captured) => captured !== undefined);
-    out += esc(code.slice(last, match.index));
-    out += `<span class="tok-${classes[group]}">${esc(match[0])}</span>`;
+    if (match.index > last) out.push({ text: code.slice(last, match.index) });
+    out.push({ text: match[0], kind: classes[group] });
     last = match.index + match[0].length;
   }
 
   // Everything between tokens — punctuation, identifiers — stays unstyled.
-  return out + esc(code.slice(last));
+  if (last < code.length) out.push({ text: code.slice(last) });
+  return out;
+}
+
+function tokenise(code: string, pattern: RegExp, classes: string[]) {
+  return scan(code, pattern, classes)
+    .map(({ text, kind }) => (kind ? `<span class="tok-${kind}">${esc(text)}</span>` : esc(text)))
+    .join("");
+}
+
+export function tokens(code: string): Token[] {
+  return scan(code, JS, JS_CLASSES) as Token[];
+}
+
+export function tokenLines(code: string): Token[][] {
+  const lines: Token[][] = [[]];
+  for (const token of tokens(code)) {
+    token.text.split("\n").forEach((text, i) => {
+      if (i > 0) lines.push([]);
+      if (text) lines[lines.length - 1].push({ ...token, text });
+    });
+  }
+  return lines;
 }
 
 const BLOCK = /<pre><code(?:\s+class="([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g;

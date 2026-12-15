@@ -1,0 +1,62 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/auth';
+import { formatDays, formatISODate } from '@/lib/dates';
+import { db } from '@/lib/db';
+import { signOut } from '../login/actions';
+import { cancelRequest } from './actions';
+import { RequestForm } from './request-form';
+
+export default async function RequestsPage() {
+  const session = await getSession();
+  if (!session) redirect('/login');
+
+  const requests = db.listUserRequests(session.user.id);
+
+  return (
+    <main>
+      <header>
+        <h1>LeaveDesk</h1>
+        <p>
+          Signed in as {session.user.name} · Balance: <strong>{formatDays(session.user.balanceDays)}</strong>
+        </p>
+        <nav>
+          <Link href="/calendar">Team calendar</Link>
+          {session.user.role === 'manager' ? <> · <Link href="/manager">Team requests</Link></> : null}
+        </nav>
+        <form action={signOut}>
+          <button type="submit">Sign out</button>
+        </form>
+      </header>
+
+      <section>
+        <h2>Request time off</h2>
+        <RequestForm />
+      </section>
+
+      <section>
+        <h2>My requests</h2>
+        {requests.length === 0 ? (
+          <p>No requests yet.</p>
+        ) : (
+          <ul>
+            {requests.map((request) => (
+              <li key={request.id}>
+                <strong>{request.status}</strong> · {request.type} · {formatISODate(request.startDate)} – {formatISODate(request.endDate)} ·{' '}
+                {formatDays(request.days)}
+                {request.rejectionReason ? <p>Reason: {request.rejectionReason}</p> : null}
+                {request.status === 'pending' || request.status === 'approved' ? (
+                  <form action={cancelRequest}>
+                    <input type="hidden" name="requestId" value={request.id} />
+                    <input type="hidden" name="userId" value={session.user.id} />
+                    <button type="submit">Cancel</button>
+                  </form>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </main>
+  );
+}

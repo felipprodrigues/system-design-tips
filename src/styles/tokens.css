@@ -44,6 +44,13 @@
   --sd-text:     #e9e9ea;
   --sd-muted:    #8a8a8f;
 
+  --sd-code-keyword: #569cd6;
+  --sd-code-string:  #ce9178;
+  --sd-code-number:  #b5cea8;
+  --sd-code-comment: #6a9955;
+  --sd-code-fn:      #dcdcaa;
+  --sd-code-tag:     #4ec9b0;
+
   --sd-font: var(--font-body), system-ui, -apple-system, sans-serif;
   --sd-font-display: var(--font-display), var(--sd-font);
   --sd-font-mono: var(--font-mono), 'SF Mono', 'Fira Code', monospace;
@@ -90,4 +97,11 @@
 
   --sd-text:     #17181c;
   --sd-muted:    #6b6c72;
+
+  --sd-code-keyword: #0000ff;
+  --sd-code-string:  #a31515;
+  --sd-code-number:  #046a44;
+  --sd-code-comment: #00701a;
+  --sd-code-fn:      #6f5522;
+  --sd-code-tag:     #800000;
 }

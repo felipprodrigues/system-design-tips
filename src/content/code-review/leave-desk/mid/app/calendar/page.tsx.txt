@@ -1,0 +1,19 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/auth';
+import { TeamCalendar } from './calendar';
+
+export default async function CalendarPage() {
+  const session = await getSession();
+  if (!session) redirect('/login');
+
+  return (
+    <main>
+      <h1>Team calendar</h1>
+      <p>
+        <Link href="/requests">Back to my requests</Link>
+      </p>
+      <TeamCalendar initialMonth={new Date().toISOString().slice(0, 7)} />
+    </main>
+  );
+}

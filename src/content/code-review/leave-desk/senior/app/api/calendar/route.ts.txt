@@ -1,0 +1,20 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { db } from '@/lib/db';
+
+const MONTH = /^\d{4}-\d{2}$/;
+
+export async function GET(request: NextRequest) {
+  const month = request.nextUrl.searchParams.get('month') ?? '';
+  if (!MONTH.test(month)) return NextResponse.json({ error: 'Invalid month' }, { status: 400 });
+
+  const entries = db.listApprovedInMonth(month).map((r) => ({
+    id: r.id,
+    name: db.findUser(r.userId)?.name ?? 'Unknown',
+    type: r.type,
+    startDate: r.startDate,
+    endDate: r.endDate,
+    note: r.note,
+  }));
+
+  return NextResponse.json({ entries });
+}

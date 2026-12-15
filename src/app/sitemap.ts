@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/interview-qa/property-descriptors`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/interview-qa/generators`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/interview-qa/prototypal-inheritance`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/code-review-assessment/leave-desk`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/about`, changeFrequency: "yearly", priority: 0.5 },
     ...groups.flatMap((group) =>
       group.concepts.map((concept) => ({

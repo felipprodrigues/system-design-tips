@@ -1,4 +1,4 @@
-export type TokenGroup = "surface" | "text" | "brand" | "diagram" | "status" | "destination" | "type" | "layout" | "radius";
+export type TokenGroup = "surface" | "text" | "brand" | "diagram" | "status" | "destination" | "code" | "type" | "layout" | "radius";
 
 export interface TokenDoc {
   name: `--sd-${string}`;
@@ -35,6 +35,13 @@ export const TOKENS: TokenDoc[] = [
   { name: "--sd-violet-wash", group: "destination", usage: "Tint for violet banners" },
   { name: "--sd-pink", group: "destination", usage: "Frontend 101 banners and badges" },
   { name: "--sd-pink-wash", group: "destination", usage: "Tint for pink banners" },
+
+  { name: "--sd-code-keyword", group: "code", usage: "Keywords and literals in the code review viewer" },
+  { name: "--sd-code-string", group: "code", usage: "String literals in the code review viewer" },
+  { name: "--sd-code-number", group: "code", usage: "Numeric literals in the code review viewer" },
+  { name: "--sd-code-comment", group: "code", usage: "Comments in the code review viewer" },
+  { name: "--sd-code-fn", group: "code", usage: "Called function names in the code review viewer" },
+  { name: "--sd-code-tag", group: "code", usage: "JSX tags in the code review viewer" },
 
   { name: "--sd-font", group: "type", usage: "Body copy (Public Sans)" },
   { name: "--sd-font-display", group: "type", usage: "Headings and titles (Bricolage Grotesque)" },

@@ -1,0 +1,36 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/auth';
+import { db } from '@/lib/db';
+
+export async function approveRequest(requestId: string) {
+  const session = await getSession();
+  if (!session) redirect('/login');
+  if (session.user.role !== 'manager') throw new Error('Forbidden');
+
+  const request = db.findRequest(requestId);
+  if (!request) throw new Error('Request not found');
+
+  db.adjustBalance(request.userId, -request.days);
+  db.updateRequest(requestId, { status: 'approved', decidedBy: session.user.id });
+
+  revalidatePath('/manager');
+  revalidatePath('/requests');
+  revalidatePath('/calendar');
+}
+
+export async function rejectRequest(requestId: string, reason: string) {
+  const session = await getSession();
+  if (!session) redirect('/login');
+
+  const request = db.findRequest(requestId);
+  if (!request) throw new Error('Request not found');
+  if (request.status !== 'pending') throw new Error('Request already decided');
+
+  db.updateRequest(requestId, { status: 'rejected', decidedBy: session.user.id, rejectionReason: reason.trim().slice(0, 200) });
+
+  revalidatePath('/manager');
+  revalidatePath('/requests');
+}

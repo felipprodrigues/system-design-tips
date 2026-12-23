@@ -1,4 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { headings } from "@/concepts/headings";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { reading } from "@/lib/concepts";
 import { SITE_NAME } from "@/lib/seo";
@@ -73,5 +76,33 @@ describe("page", () => {
 
   test("an unknown slug rejects rather than rendering an empty page", async () => {
     await expect(ConceptPage(props("not-a-concept"))).rejects.toThrow();
+  });
+});
+
+describe("documentation layout", () => {
+  const css = readFileSync(join(process.cwd(), "src/components/Concept/Concept.module.css"), "utf8");
+
+  test.each(Object.keys(headings))("%s renders Toc links equal to its headings", async (slug) => {
+    await renderConcept(slug);
+    const expected = headings[slug as keyof typeof headings].filter((h) => (h as { toc?: false }).toc !== false).map((h) => `#${h.id}`);
+    const wide = screen.getByRole("navigation", { name: "On this page" });
+    expect(within(wide).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(expected);
+    const narrow = screen.getByRole("navigation", { name: "On this page, collapsed" });
+    expect(within(narrow).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(expected);
+  });
+
+  test("narrow Toc precedes the article and Related follows it, exactly one Related reading", async () => {
+    await renderConcept(first.slug);
+    const narrow = screen.getByRole("navigation", { name: "On this page, collapsed" });
+    const h1 = screen.getByRole("heading", { level: 1 });
+    const related = screen.getByRole("complementary", { name: "Related reading" });
+    expect(narrow.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(h1.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelectorAll('[aria-label="Related reading"]')).toHaveLength(1);
+  });
+
+  test("the stylesheet never reorders the DOM", () => {
+    expect(css).not.toMatch(/\border\s*:/);
+    expect(css).not.toMatch(/display:\s*contents/);
   });
 });

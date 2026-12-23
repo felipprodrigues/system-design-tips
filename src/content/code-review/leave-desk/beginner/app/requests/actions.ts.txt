@@ -1,0 +1,46 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/auth';
+import { formatDays } from '@/lib/dates';
+import { db } from '@/lib/db';
+import { parseTimeOffRequest } from '@/lib/request-schema';
+
+export type RequestState = { error?: string; message?: string };
+
+export async function submitRequest(_prev: RequestState, formData: FormData): Promise<RequestState> {
+  const session = await getSession();
+  if (!session) redirect('/login');
+
+  const parsed = parseTimeOffRequest(formData);
+  if (!parsed.ok) return { error: parsed.error };
+  const { type, startDate, endDate, note } = parsed.data;
+
+  // Use the count from the form so the request matches the preview the user saw.
+  const days = Number(formData.get('days'));
+  if (days === 0) return { error: 'That range has no working days.' };
+  const pendingDays = db.listUserRequests(session.user.id).filter((r) => r.status === 'pending').reduce((sum, r) => sum + r.days, 0);
+  const available = session.user.balanceDays - pendingDays;
+  if (days > available) return { error: `That's ${formatDays(days)} and you have ${formatDays(available)}.` };
+
+  db.createRequest({ userId: session.user.id, type, startDate, endDate, days, note });
+
+  revalidatePath('/requests');
+  revalidatePath('/manager');
+  return { message: `Requested ${formatDays(days)}.` };
+}
+
+export async function cancelRequest(formData: FormData) {
+  const session = await getSession();
+  if (!session) redirect('/login');
+
+  const request = db.findRequest(String(formData.get('requestId')));
+  if (!request || request.userId !== formData.get('userId')) throw new Error('Request not found');
+  if (request.status !== 'pending' && request.status !== 'approved') throw new Error('Request cannot be cancelled');
+
+  if (request.status === 'approved') db.adjustBalance(request.userId, request.days);
+  db.updateRequest(request.id, { status: 'cancelled' });
+
+  revalidatePath('/requests');
+}

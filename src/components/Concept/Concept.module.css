@@ -1,47 +1,38 @@
-/* Three columns so the prose is centred on the VIEWPORT, not on content-plus-rail.
-   The rail lives in the right gutter and takes none of the content's width, which
-   means adding it moved nothing: the measure and the horizontal position of every
-   concept page are identical to before. */
 .layout {
   display: grid;
-  grid-template-columns: 1fr minmax(0, var(--sd-page-max)) 1fr;
+  grid-template-columns: minmax(0, var(--sd-page-max));
+  justify-content: center;
+  gap: 44px;
   padding: var(--sd-page-pad-y) var(--sd-page-pad-x) 72px;
 }
 
 .content {
-  grid-column: 2;
+  min-width: 0;
+}
+
+.aside {
   min-width: 0;
 }
 
 .rail {
-  grid-column: 3;
-  justify-self: start;
-  width: 252px;
-  margin-left: 32px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  /* Clears the sticky breadcrumb, which is 41px tall. */
-  position: sticky;
-  top: 60px;
-  align-self: start;
+  gap: 8px;
 }
 
-.railCard {
-  padding: 15px 16px;
-  background: var(--sd-surface);
-  border: 1px solid var(--sd-border);
-  border-radius: 11px;
+.railSection {
+  min-width: 0;
 }
 
 .railTitle {
   font-family: var(--sd-font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--sd-muted);
-  margin-bottom: 10px;
+  margin: 0 0 8px;
+  padding: 0 12px;
 }
 
 .railList {
@@ -49,37 +40,6 @@
   flex-direction: column;
   gap: 2px;
   list-style: none;
-}
-
-.railLink {
-  display: block;
-  padding: 7px 8px;
-  margin: 0 -8px;
-  border-radius: 7px;
-  transition: background 0.14s ease;
-}
-
-.railLink:hover {
-  background: var(--sd-surface2);
-}
-
-.railLinkTitle {
-  display: block;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.railLink:hover .railLinkTitle {
-  color: var(--sd-accent);
-}
-
-.railLinkMeta {
-  display: block;
-  margin-top: 2px;
-  font-family: var(--sd-font-mono);
-  font-size: 10.5px;
-  color: var(--sd-muted);
 }
 
 .railMore {
@@ -108,71 +68,17 @@
   color: var(--sd-muted);
 }
 
-/* The gutter has to hold 252px of rail plus its 32px gap, which needs roughly
-   1470px of viewport once the 900px measure is centred. Narrower than that the
-   rail stops being a gutter and becomes a band across the end of the page: the
-   prose keeps its width and stays centred on the viewport, which is what giving
-   the rail a column of its own would have cost on every laptop. */
-@media (max-width: 1470px) {
+@media (min-width: 1320px) {
   .layout {
-    grid-template-columns: minmax(0, var(--sd-page-max));
-    justify-content: center;
-    gap: 44px;
+    grid-template-columns: minmax(0, var(--sd-page-max)) 252px;
+    column-gap: 32px;
   }
 
-  .content,
-  .rail {
-    grid-column: 1;
-  }
-
-  .rail {
-    width: auto;
-    /* Without this the rail keeps the gutter's justify-self: start and
-       shrink-wraps into a narrow stack instead of filling the measure. */
-    justify-self: stretch;
-    margin-left: 0;
-    position: static;
-    display: grid;
-    /* 340px rather than the card's own 252px: two cards split the measure
-       evenly instead of leaving a third track's worth of hole on the right,
-       and a concept with no case studies collapses the empty track and spans. */
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  }
-}
-
-/* On a phone the band goes above the closing quiz rather than after it, which
-   it can only do if the quiz and the rail are items of the same grid: the
-   content wrapper stops being a box so the body's blocks place themselves, and
-   the quiz — the last in-flow block of every concept body — is ordered after
-   the rail. The cost is that blocks become grid items, which blockifies the
-   floated Complete pill; at this width it reads fine on its own line. */
-@media (max-width: 760px) {
-  .layout {
-    gap: 0;
-  }
-
-  .content {
-    display: contents;
-  }
-
-  /* The blocks are grid items now, and a grid item's automatic minimum size is
-     its min-content width — which the comparison tables are wider than. Without
-     this they widen the column past the viewport, the job .content's own
-     min-width: 0 used to do. */
-  .content > * {
-    min-width: 0;
-  }
-
-  .content > :global(.sd-quiz) {
-    order: 1;
-  }
-
-  .content > button {
-    justify-self: end;
-  }
-
-  .rail {
-    /* Sections carry 32px below them; this is the rest of the breathing room. */
-    margin-top: 12px;
+  .aside {
+    position: sticky;
+    top: calc(var(--sd-chrome-h) + 16px);
+    align-self: start;
+    max-height: calc(100vh - var(--sd-chrome-h) - 32px);
+    overflow-y: auto;
   }
 }

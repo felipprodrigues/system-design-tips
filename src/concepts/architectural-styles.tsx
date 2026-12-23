@@ -10,6 +10,9 @@ import type { QuizCard } from "@/components";
 import { hl } from "@/lib/highlight";
 import type { Definition } from "@/design-system";
 import type { StyleProfile } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["architectural-styles"];
 
 const quizCards: QuizCard[] = [
   {
@@ -225,13 +228,13 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Why This Exists</p>
-          <h2 className="sd-h2">Why Teams Move Too Early</h2>
+          <h2 id={h["why-teams-move-too-early"]} className="sd-h2">Why Teams Move Too Early</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists.map(hl)} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Think Of It Like</p>
-          <h2 className="sd-h2">A Kitchen That Keeps Outgrowing Itself</h2>
+          <h2 id={h["a-kitchen-that-keeps-outgrowing-itself"]} className="sd-h2">A Kitchen That Keeps Outgrowing Itself</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10, alignItems: "stretch" }}>
             {styles.map((st) => (
@@ -249,7 +252,7 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Concept</p>
-          <h2 className="sd-h2">What Each Style Actually Does</h2>
+          <h2 id={h["what-each-style-actually-does"]} className="sd-h2">What Each Style Actually Does</h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             {styles.map((st) => (
@@ -273,7 +276,7 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Real Signal</p>
-          <h2 className="sd-h2">When To Actually Move</h2>
+          <h2 id={h["when-to-actually-move"]} className="sd-h2">When To Actually Move</h2>
 
           <div className="sd-prose">
             <p>
@@ -308,7 +311,7 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Side By Side</p>
-          <h2 className="sd-h2">What You Actually Trade</h2>
+          <h2 id={h["what-you-actually-trade"]} className="sd-h2">What You Actually Trade</h2>
 
           <p className="sd-eyebrow-sub">Monolith vs microservices</p>
           <CompareTable spec={monolithVsMicro} />
@@ -323,7 +326,7 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">In Practice</p>
-          <h2 className="sd-h2">Nobody Runs Just One</h2>
+          <h2 id={h["nobody-runs-just-one"]} className="sd-h2">Nobody Runs Just One</h2>
 
           <div className="sd-prose">
             <p>
@@ -337,7 +340,7 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Terms</p>
-          <h2 className="sd-h2">Jargon You&rsquo;ll Hit Next</h2>
+          <h2 id={h["jargon-youll-hit-next"]} className="sd-h2">Jargon You&rsquo;ll Hit Next</h2>
 
           <div className="sd-grid-2">
             {terms.map((t) => (
@@ -351,25 +354,25 @@ export default function Concept10() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Seen In The Wild</p>
-          <h2 className="sd-h2">The Progression, As It Actually Happened</h2>
+          <h2 id={h["the-progression-as-it-actually-happened"]} className="sd-h2">The Progression, As It Actually Happened</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Points</p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints.map(hl)} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Common Mistakes</p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Try It Yourself</p>
-          <h2 className="sd-h2">Which Stage Are You Actually At?</h2>
+          <h2 id={h["which-stage-are-you-actually-at"]} className="sd-h2">Which Stage Are You Actually At?</h2>
 
           <div className="sd-stack">
             {stages.map((stage, i) => (

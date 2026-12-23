@@ -93,6 +93,24 @@ export const PRACTICE: Record<string, string> = {
   s71: "/interview-qa/reference-equality",
 };
 
+export const PRACTICE_TITLES: Record<keyof typeof PRACTICE, string> = {
+  s7: "Closures",
+  s13: "The event loop and execution order",
+  s14: "Deep vs shallow copy",
+  s27: "call, apply, bind",
+  s40: "Set",
+  s41: "Map",
+  s43: "What is a WeakMap",
+  s44: "What is a WeakSet",
+  s45: "Promise methods",
+  s46: "Creating objects in JS",
+  s48: "Property descriptors",
+  s49: "Generators and yield",
+  s60: "Prototypal vs classical inheritance",
+  s70: "Pass by value or by reference",
+  s71: "Why [] === [] is false",
+};
+
 export const prepHref = ({ id, topic }: PrepLink) =>
   PRACTICE[id] ?? `/interview-qa?q=${id}&topic=${encodeURIComponent(topic)}`;
 

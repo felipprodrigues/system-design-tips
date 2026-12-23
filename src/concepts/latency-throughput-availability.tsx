@@ -10,6 +10,9 @@ import {
   Term,
 } from "@/components";
 import type { QuizCard } from "@/components";
+import { headingIds } from "./headings";
+
+const h = headingIds["latency-throughput-availability"];
 
 const quizCards: QuizCard[] = [
   {
@@ -97,7 +100,7 @@ export default function Concept02() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Metric 01</p>
-          <h2 className="sd-h2">
+          <h2 id={h["time-to-complete-a-request"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(76, 110, 245,0.15)", color: "var(--sd-accent)", marginRight: 10, verticalAlign: "middle" }}>Latency</span>
             Time to complete a request
           </h2>
@@ -214,7 +217,7 @@ export default function Concept02() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Metric 02</p>
-          <h2 className="sd-h2">
+          <h2 id={h["rate-of-work-processed"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(127, 147, 242,0.12)", color: "var(--sd-teal)", marginRight: 10, verticalAlign: "middle" }}>Throughput</span>
             Rate of work processed
           </h2>
@@ -257,7 +260,7 @@ export default function Concept02() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Metric 03</p>
-          <h2 className="sd-h2">
+          <h2 id={h["percentage-of-time-the-system-is-reachable"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(157, 176, 247,0.12)", color: "var(--sd-green)", marginRight: 10, verticalAlign: "middle" }}>Availability</span>
             Percentage of time the system is reachable
           </h2>
@@ -324,7 +327,7 @@ export default function Concept02() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Putting it together</p>
-          <h2 className="sd-h2">The Tension Between Metrics</h2>
+          <h2 id={h["the-tension-between-metrics"]} className="sd-h2">The Tension Between Metrics</h2>
 
           <div className="sd-prose">
             <p>These metrics don’t exist in isolation — optimizing for one creates pressure on the others.</p>

@@ -1,8 +1,9 @@
 .breadcrumb {
-  padding: 14px 40px;
-  background: color-mix(in srgb, var(--sd-bg) 80%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--sd-page-wide) + 2 * var(--sd-page-pad-x));
+  margin-inline: auto;
+  padding: 14px var(--sd-page-pad-x);
   font-family: var(--sd-font-mono);
   font-size: 11px;
   color: var(--sd-muted);
@@ -11,9 +12,6 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  position: sticky;
-  top: 0;
-  z-index: 50;
 }
 
 .left {
@@ -43,3 +41,9 @@
   text-decoration: underline;
 }
 
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    transition: none;
+  }
+}

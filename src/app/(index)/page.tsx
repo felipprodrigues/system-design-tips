@@ -1,13 +1,22 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import Dashboard from "@/components/Dashboard/Dashboard";
-import { parseSections } from "@/lib/interviewPrep";
+import type { Metadata } from "next";
+import Overview, { LEDE } from "@/components/Overview/Overview";
+import { SITE_NAME } from "@/lib/seo";
+
+const title = "System Design Bits: learn frontend system design by doing";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description: LEDE,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    title,
+    description: LEDE,
+  },
+};
 
 export default function Home() {
-  // Counted here, not in Dashboard — that one is a client component.
-  const questionCount = parseSections(
-    readFileSync(join(process.cwd(), "src/content/interview-qa.html"), "utf8"),
-  ).length;
-
-  return <Dashboard questionCount={questionCount} />;
+  return <Overview />;
 }

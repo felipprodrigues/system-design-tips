@@ -138,38 +138,6 @@ export function toggleSaved(id: string) {
   saved.toggle(id);
 }
 
-/* A one-off flag rather than a list: whether a one-time notice has been seen.
-   The server snapshot says "seen" so nothing announces itself during SSR — the
-   notice can only appear once the browser has confirmed it was not dismissed,
-   which is also why there is no hydration mismatch to paper over.
-
-   Nothing subscribes: the value is read once per page view, and a dismissal is
-   reflected by the caller's own state, not by a store notification. */
-const noopSubscribe = () => () => {};
-
-export function useSeen(key: string): boolean {
-  return useSyncExternalStore(
-    noopSubscribe,
-    () => {
-      try {
-        return localStorage.getItem(key) !== null;
-      } catch {
-        // Storage off: treat it as seen rather than nagging on every page view.
-        return true;
-      }
-    },
-    () => true,
-  );
-}
-
-export function markSeen(key: string) {
-  try {
-    localStorage.setItem(key, "1");
-  } catch {
-    // It reappears next visit, which beats throwing out of a click handler.
-  }
-}
-
 /* A remembered preference rather than progress, but the storage, the caching and
    the cross-tab wiring are the same, so it rides on the same store rather than a
    near-copy of it. It is held as a one-element list, which is why the value in
@@ -190,17 +158,31 @@ export function setStageView(view: StageView) {
   stageView.replace([view]);
 }
 
-/* Dashboard sections someone has folded away. Collapsed rather than open is what
-   is stored, so an empty list — a first visit, or storage switched off — means
-   everything is expanded, which is also what the server renders. */
-const collapsed = createSlugStore("sd-collapsed");
+/* Sidebar groups someone has folded. Same convention as above: an empty list
+   means every group is open, which is also what the server renders. */
+const navCollapsed = createSlugStore("sd-nav-collapsed");
 
-export function useCollapsed(): readonly string[] {
-  return collapsed.use();
+export function useNavCollapsed(): readonly string[] {
+  return navCollapsed.use();
 }
 
-export function toggleCollapsed(id: string) {
-  collapsed.toggle(id);
+export function toggleNavCollapsed(id: string) {
+  navCollapsed.toggle(id);
+}
+
+export const SIDEBAR_COLLAPSED_ID = "sidebar";
+
+export function useSidebarCollapsed(): boolean {
+  return navCollapsed.use().includes(SIDEBAR_COLLAPSED_ID);
+}
+
+export function setSidebarCollapsed(collapsed: boolean) {
+  const rest = navCollapsed.peek().filter((id) => id !== SIDEBAR_COLLAPSED_ID);
+  navCollapsed.replace(collapsed ? [...rest, SIDEBAR_COLLAPSED_ID] : rest);
+}
+
+export function openNavGroup(id: string) {
+  navCollapsed.replace(navCollapsed.peek().filter((entry) => entry !== id));
 }
 
 export type Status = "done" | "doing" | "todo";

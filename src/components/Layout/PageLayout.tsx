@@ -7,8 +7,8 @@ interface PageLayoutProps {
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       {children}
-    </main>
+    </div>
   );
 }

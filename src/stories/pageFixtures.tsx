@@ -7,9 +7,9 @@ import ConceptLayout from "@/components/Concept/ConceptLayout";
 import ConceptRail from "@/components/Concept/ConceptRail";
 import type { ConceptSlugProps } from "@/components/Concept/types";
 import html from "@/content/interview-qa.html?raw";
+import { headings, type ConceptHeading } from "@/concepts/headings";
 import { bySlug, getConceptNav, reading } from "@/lib/concepts";
 import { parseSections } from "@/lib/interviewPrep";
-import { latestRelease } from "@/lib/releases";
 
 /* Mirrors the props frontend/page.tsx and linkedin-skills/page.tsx build with
    node:fs, which a browser cannot run. Change them together. */
@@ -31,8 +31,6 @@ export const linkedInDeeper: FindingLinks = Object.fromEntries(
   findings.map((finding) => [finding.n, finding.qa.flatMap(question)]),
 );
 
-export const announcementSeen = { [`sd-announced:${latestRelease.href}`]: "1" };
-
 export const CONCEPT_SLUGS = reading.map(({ concept }) => concept.slug);
 
 export async function loadConcept(slug: string): Promise<ComponentType> {
@@ -49,7 +47,7 @@ export function ConceptPage({ slug, Body }: ConceptPageProps) {
   return (
     <>
       <Breadcrumb section={nav.sectionTitle} concept={concept.title} />
-      <ConceptLayout rail={<ConceptRail slug={slug} />}>
+      <ConceptLayout rail={<ConceptRail slug={slug} />} toc={(headings as Record<string, readonly ConceptHeading[]>)[slug]?.filter((h) => h.toc !== false)}>
         <Body />
       </ConceptLayout>
       <PageNav {...nav} label={concept.label} />

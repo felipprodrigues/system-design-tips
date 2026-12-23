@@ -4,7 +4,7 @@ import { toneVars } from "../../tone";
 import type { Toned } from "../../types";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "ghost" | "secondary" | "pill" | "tinted";
+export type ButtonVariant = "ghost" | "secondary" | "pill" | "tinted" | "primary";
 
 export interface ButtonStyleOptions extends Toned {
   variant?: ButtonVariant;

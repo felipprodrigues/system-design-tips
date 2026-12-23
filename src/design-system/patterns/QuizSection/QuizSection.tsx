@@ -7,7 +7,7 @@ export interface QuizSectionProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   title?: ReactNode;
 }
 
-/* Keeps the .sd-quiz class: ConceptLayout reorders the block by it on phones. */
+/* Keeps the .sd-quiz class: the global quiz styles and tests hook into it. */
 export function QuizSection({
   eyebrow = "Quiz Review",
   title = "Check your understanding",

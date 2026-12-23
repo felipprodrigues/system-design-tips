@@ -10,6 +10,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { PathStep, TaggedCard } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["requirements-and-estimation"];
 
 const quizCards: QuizCard[] = [
   {
@@ -135,7 +138,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Defining Requirements
           </p>
-          <h2 className="sd-h2">Functional vs. Non-Functional</h2>
+          <h2 id={h["functional-vs-non-functional"]} className="sd-h2">Functional vs. Non-Functional</h2>
 
           <div className="sd-prose">
             <p>Every requirement you gather falls into one of two buckets. Confusing the two is a common source of designs that satisfy the product spec but fail under real load.</p>
@@ -181,7 +184,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Three Levers
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["what-to-interrogate-first"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, marginRight: 10, verticalAlign: "middle", background: "rgba(76, 110, 245,0.15)", color: "var(--sd-accent)" }}>
               NFRs
             </span>
@@ -207,7 +210,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Back-of-the-Envelope
           </p>
-          <h2 className="sd-h2">The Rule of 86,400</h2>
+          <h2 id={h["the-rule-of-86-400"]} className="sd-h2">The Rule of 86,400</h2>
 
           <div className="sd-prose">
             <p>
@@ -245,7 +248,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Back-of-the-Envelope
           </p>
-          <h2 className="sd-h2">Storage Capacity Projection</h2>
+          <h2 id={h["storage-capacity-projection"]} className="sd-h2">Storage Capacity Projection</h2>
 
           <div className="sd-prose">
             <p>Storage calculations rely on the size of a single record multiplied by the frequency of creation. If a user creates one 50KB post daily, the numbers compound fast.</p>
@@ -280,7 +283,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Trade-offs
           </p>
-          <h2 className="sd-h2">Raw Size Is Never Final Size</h2>
+          <h2 id={h["raw-size-is-never-final-size"]} className="sd-h2">Raw Size Is Never Final Size</h2>
 
           <div className="sd-prose">
             <p>
@@ -295,7 +298,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Putting It Together
           </p>
-          <h2 className="sd-h2">From Product Goal to Architecture Decision</h2>
+          <h2 id={h["from-product-goal-to-architecture-decision"]} className="sd-h2">From Product Goal to Architecture Decision</h2>
 
           <div className="sd-figure">
             <div className="sd-stack-center">
@@ -355,7 +358,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Back-of-the-Envelope
           </p>
-          <h2 className="sd-h2">Bandwidth: The Hidden Bottleneck</h2>
+          <h2 id={h["bandwidth-the-hidden-bottleneck"]} className="sd-h2">Bandwidth: The Hidden Bottleneck</h2>
 
           <div className="sd-prose">
             <p>
@@ -388,7 +391,7 @@ export default function Concept05() {
           <p className="sd-eyebrow">
             Summary
           </p>
-          <h2 className="sd-h2">Numbers Define the Boundaries</h2>
+          <h2 id={h["numbers-define-the-boundaries"]} className="sd-h2">Numbers Define the Boundaries</h2>
 
           <div className="sd-callout sd-callout-green">
             Resource estimation transforms vague ambitions into architectural requirements. By calculating peak RPS, storage volume, and bandwidth consumption, you define the physical boundaries your system must overcome — boundaries that will directly guide your decisions on{" "}

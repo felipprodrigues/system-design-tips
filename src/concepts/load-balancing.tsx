@@ -10,6 +10,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { TaggedCard } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["load-balancing"];
 
 const quizCards: QuizCard[] = [
   {
@@ -137,7 +140,7 @@ export default function Concept04() {
           <p className="sd-eyebrow">
             The Big Picture
           </p>
-          <h2 className="sd-h2">The Basic Shape of Every Web App</h2>
+          <h2 id={h["the-basic-shape-of-every-web-app"]} className="sd-h2">The Basic Shape of Every Web App</h2>
 
           <div className="sd-prose">
             <p>Clients make requests. Servers handle them. Put a load balancer in front and that traffic spreads across many identical servers, so one box going down doesn’t take the whole app down with it.</p>
@@ -184,7 +187,7 @@ export default function Concept04() {
           <p className="sd-eyebrow">
             Distribution Logic
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["traffic-distribution-strategies"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, marginRight: 10, verticalAlign: "middle", background: "rgba(76, 110, 245,0.15)", color: "var(--sd-accent)" }}>
               Algorithms
             </span>
@@ -250,7 +253,7 @@ export default function Concept04() {
           <p className="sd-eyebrow">
             OSI Model
           </p>
-          <h2 className="sd-h2">Layer 4 vs. Layer 7 Balancing</h2>
+          <h2 id={h["layer-4-vs-layer-7-balancing"]} className="sd-h2">Layer 4 vs. Layer 7 Balancing</h2>
 
           <div className="sd-prose">
             <p>Load balancers operate at different layers of the OSI model, which changes how routing decisions are made. The lower the layer, the less information the balancer has — and the faster it operates. The higher the layer, the more intelligent the routing — at the cost of inspection overhead.</p>
@@ -296,7 +299,7 @@ export default function Concept04() {
           <p className="sd-eyebrow">
             Fault Tolerance
           </p>
-          <h2 className="sd-h2">Health Checking and Failover</h2>
+          <h2 id={h["health-checking-and-failover"]} className="sd-h2">Health Checking and Failover</h2>
 
           <div className="sd-prose">
             <p>
@@ -322,7 +325,7 @@ export default function Concept04() {
           <p className="sd-eyebrow">
             Reference
           </p>
-          <h2 className="sd-h2">Comparison of Balancing Strategies</h2>
+          <h2 id={h["comparison-of-balancing-strategies"]} className="sd-h2">Comparison of Balancing Strategies</h2>
 
           <div style={{ background: "var(--sd-surface)", border: "1px solid var(--sd-border)", borderRadius: 12, overflow: "hidden" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>

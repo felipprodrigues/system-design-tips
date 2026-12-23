@@ -10,6 +10,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { TitledText } from "@/types/content";
+import { headingIds } from "./headings";
+
+const h = headingIds["database-sharding-partitioning"];
 
 const quizCards: QuizCard[] = [
   {
@@ -138,7 +141,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Model 01
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["horizontal-partitioning"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(76, 110, 245,0.15)", color: "var(--sd-accent)", marginRight: 10, verticalAlign: "middle" }}>
               Sharding
             </span>
@@ -165,7 +168,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Strategy 01
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["range-based-sharding"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(157, 176, 247,0.12)", color: "var(--sd-green)", marginRight: 10, verticalAlign: "middle" }}>
               Range
             </span>
@@ -197,7 +200,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Strategy 02
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["hash-based-sharding"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(127, 147, 242,0.12)", color: "var(--sd-teal)", marginRight: 10, verticalAlign: "middle" }}>
               Hash
             </span>
@@ -255,7 +258,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Reference
           </p>
-          <h2 className="sd-h2">Range vs. Hash at a Glance</h2>
+          <h2 id={h["range-vs-hash-at-a-glance"]} className="sd-h2">Range vs. Hash at a Glance</h2>
 
           <div style={{ background: "var(--sd-surface)", border: "1px solid var(--sd-border)", borderRadius: 12, overflow: "hidden" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -285,7 +288,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Single-Instance Technique
           </p>
-          <h2 className="sd-h2">Partitioning Strategies Within a Single Node</h2>
+          <h2 id={h["partitioning-strategies-within-a-single-node"]} className="sd-h2">Partitioning Strategies Within a Single Node</h2>
 
           <div className="sd-prose">
             <p>
@@ -308,7 +311,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Implementation
           </p>
-          <h2 className="sd-h2">Implementing a Shard Map</h2>
+          <h2 id={h["implementing-a-shard-map"]} className="sd-h2">Implementing a Shard Map</h2>
 
           <div className="sd-prose">
             <p>
@@ -343,7 +346,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Costs
           </p>
-          <h2 className="sd-h2">Trade-offs and Operational Complexity</h2>
+          <h2 id={h["trade-offs-and-operational-complexity"]} className="sd-h2">Trade-offs and Operational Complexity</h2>
 
           <div className="sd-prose">
             <p>Sharding introduces significant architectural overhead:</p>
@@ -363,7 +366,7 @@ export default function Concept02DatabaseSharding() {
           <p className="sd-eyebrow">
             Summary
           </p>
-          <h2 className="sd-h2">Data Placement, Not Data Consistency</h2>
+          <h2 id={h["data-placement-not-data-consistency"]} className="sd-h2">Data Placement, Not Data Consistency</h2>
 
           <div className="sd-callout sd-callout-green">
             Sharding is a powerful technique for horizontal scaling, shifting the bottleneck from a single physical server to the logic of your partitioning strategy. Hash-based sharding gives the best load distribution but sacrifices efficient range queries — always aim for{" "}

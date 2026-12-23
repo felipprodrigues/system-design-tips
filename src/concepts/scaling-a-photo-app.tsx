@@ -26,6 +26,9 @@ import type { QuizCard } from "@/components";
 import type { LifelinesProps } from "@/design-system";
 import { hl } from "@/lib/highlight";
 import type { ArrowProps, BoxProps, CapstoneStage, FurtherReading, IconLane, Placed, SequenceMessageProps, StagedNode } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["scaling-a-photo-app"];
 
 const quizCards: QuizCard[] = [
   {
@@ -605,13 +608,13 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Why This Exists</p>
-        <h2 className="sd-h2">Why A List Of Components Is Not A Design</h2>
+        <h2 id={h["why-a-list-of-components-is-not-a-design"]} className="sd-h2">Why A List Of Components Is Not A Design</h2>
         <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists.map(hl)} />
       </div>
 
       <div className="sd-section">
         <p className="sd-eyebrow">Think Of It Like</p>
-        <h2 className="sd-h2">A Food Cart That Became A Chain</h2>
+        <h2 id={h["a-food-cart-that-became-a-chain"]} className="sd-h2">A Food Cart That Became A Chain</h2>
 
         <div className="sd-prose">
           <p>
@@ -628,7 +631,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">The Shape Of It</p>
-        <h2 className="sd-h2">Day One, And It Is Already Correct</h2>
+        <h2 id={h["day-one-and-it-is-already-correct"]} className="sd-h2">Day One, And It Is Already Correct</h2>
 
         <div className="sd-figure" style={{ overflowX: "auto" }}>
           <svg viewBox="0 0 860 110" role="img" aria-label="A phone sends a request to one server, which runs both the application code and the database, and returns the response." style={{ width: "100%", minWidth: 520, display: "block" }}>
@@ -649,7 +652,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Interactive</p>
-        <h2 className="sd-h2">Watch It Grow, One Break At A Time</h2>
+        <h2 id={h["watch-it-grow-one-break-at-a-time"]} className="sd-h2">Watch It Grow, One Break At A Time</h2>
 
         <div className="sd-prose" style={{ marginBottom: 16 }}>
           <p>
@@ -669,7 +672,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">The Walkthrough</p>
-        <h2 className="sd-h2">Ten Breaks, And What Each Fix Costs</h2>
+        <h2 id={h["ten-breaks-and-what-each-fix-costs"]} className="sd-h2">Ten Breaks, And What Each Fix Costs</h2>
 
         <StageCarousel />
 
@@ -680,7 +683,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Worked Example</p>
-        <h2 className="sd-h2">Emma&rsquo;s Photo, And The Replica That Had Not Heard</h2>
+        <h2 id={h["emmas-photo-and-the-replica-that-had-not-heard"]} className="sd-h2">Emma&rsquo;s Photo, And The Replica That Had Not Heard</h2>
 
         <div className="sd-prose">
           <p>
@@ -725,7 +728,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Reference</p>
-        <h2 className="sd-h2">The Whole Growth Path</h2>
+        <h2 id={h["the-whole-growth-path"]} className="sd-h2">The Whole Growth Path</h2>
 
         <div style={{ border: "1px solid var(--sd-border)", borderRadius: 10, overflow: "hidden" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1.4fr 1.4fr", gap: 0, background: "rgba(106, 118, 163,0.1)", padding: "10px 16px" }}>
@@ -745,7 +748,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Counterpoint</p>
-        <h2 className="sd-h2">Most Apps Never Leave Stage Three</h2>
+        <h2 id={h["most-apps-never-leave-stage-three"]} className="sd-h2">Most Apps Never Leave Stage Three</h2>
 
         <div className="sd-prose">
           <p>
@@ -762,19 +765,19 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Seen In The Wild</p>
-        <h2 className="sd-h2">Teams That Walked This Exact Ladder</h2>
+        <h2 id={h["teams-that-walked-this-exact-ladder"]} className="sd-h2">Teams That Walked This Exact Ladder</h2>
         <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
       </div>
 
       <div className="sd-section">
         <p className="sd-eyebrow">Key Points</p>
-        <h2 className="sd-h2">What To Carry Forward</h2>
+        <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
         <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints.map(hl)} columns={2} />
       </div>
 
       <div className="sd-section">
         <p className="sd-eyebrow">Common Mistakes</p>
-        <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+        <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
         <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
         <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -784,7 +787,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Try It Yourself</p>
-        <h2 className="sd-h2">Find Your Own Stage</h2>
+        <h2 id={h["find-your-own-stage"]} className="sd-h2">Find Your Own Stage</h2>
 
         <div className="sd-callout sd-callout-accent">
           Take an app you work on or have built. Write down, in one sentence each, the symptom it has <strong className="sd-strong">right now</strong>, which of the ten stages that symptom calls for, and what that stage would cost you in code you would have to write or maintain. Then name the next stage after it, and the symptom you would have to see before it would be worth paying for. If the honest answer is &ldquo;stage one, and nothing is broken yet&rdquo;, that is the correct answer and worth writing down too.
@@ -793,7 +796,7 @@ export default function Concept01SystemDesign101() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Further Reading</p>
-        <h2 className="sd-h2">Where To Go Deeper</h2>
+        <h2 id={h["where-to-go-deeper"]} className="sd-h2">Where To Go Deeper</h2>
 
         <div className="sd-stack">
           {furtherReading.map((r) => (

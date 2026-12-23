@@ -1,4 +1,4 @@
-export type TokenGroup = "surface" | "text" | "brand" | "diagram" | "status" | "destination" | "type" | "layout" | "radius";
+export type TokenGroup = "surface" | "text" | "brand" | "diagram" | "status" | "destination" | "code" | "type" | "layout" | "radius";
 
 export interface TokenDoc {
   name: `--sd-${string}`;
@@ -17,6 +17,7 @@ export const TOKENS: TokenDoc[] = [
   { name: "--sd-muted", group: "text", usage: "Secondary copy, eyebrows, captions, diagram labels" },
 
   { name: "--sd-accent", group: "brand", usage: "The one brand blue: links, active states, accent eyebrows" },
+  { name: "--sd-accent-text", group: "brand", usage: "Accent-coloured text only, never a fill: 4.5:1 on bg, surface, surface2 and the accent wash in both themes" },
   { name: "--sd-accent-wash", group: "brand", usage: "Accent tint behind selected chips, callouts and highlights" },
 
   { name: "--sd-teal", group: "diagram", usage: "Desaturated blue. Diagram hue and key-term colour, not a status" },
@@ -36,6 +37,13 @@ export const TOKENS: TokenDoc[] = [
   { name: "--sd-pink", group: "destination", usage: "Frontend 101 banners and badges" },
   { name: "--sd-pink-wash", group: "destination", usage: "Tint for pink banners" },
 
+  { name: "--sd-code-keyword", group: "code", usage: "Keywords and literals in the code review viewer" },
+  { name: "--sd-code-string", group: "code", usage: "String literals in the code review viewer" },
+  { name: "--sd-code-number", group: "code", usage: "Numeric literals in the code review viewer" },
+  { name: "--sd-code-comment", group: "code", usage: "Comments in the code review viewer" },
+  { name: "--sd-code-fn", group: "code", usage: "Called function names in the code review viewer" },
+  { name: "--sd-code-tag", group: "code", usage: "JSX tags in the code review viewer" },
+
   { name: "--sd-font", group: "type", usage: "Body copy (Public Sans)" },
   { name: "--sd-font-display", group: "type", usage: "Headings and titles (Bricolage Grotesque)" },
   { name: "--sd-font-mono", group: "type", usage: "Eyebrows, labels, numbers, code (IBM Plex Mono)" },
@@ -43,6 +51,10 @@ export const TOKENS: TokenDoc[] = [
   { name: "--sd-page-max", group: "layout", usage: "Reading measure of a concept page" },
   { name: "--sd-page-pad-x", group: "layout", usage: "Horizontal page padding" },
   { name: "--sd-page-pad-y", group: "layout", usage: "Top padding of a page" },
+  { name: "--sd-page-wide", group: "layout", usage: "Content max width of the Wide variant" },
+  { name: "--sd-chrome-h", group: "layout", usage: "Fixed header height; the single sticky offset for header, sidebar, TOC and scroll margins" },
+  { name: "--sd-z-header", group: "layout", usage: "Stacking of the sticky header" },
+  { name: "--sd-z-skip", group: "layout", usage: "Stacking of the skip link, above the header" },
 
   { name: "--sd-radius-xs", group: "radius", usage: "Inline tags and kind labels" },
   { name: "--sd-radius-sm", group: "radius", usage: "Buttons, icon buttons, diagram nodes, panel cards" },

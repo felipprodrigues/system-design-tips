@@ -1,9 +1,9 @@
 /* The same column the roadmap uses: (index)/layout.module.css pads outside a
-   1120px inner, so the cap here adds the 28px gutters back in. */
+   var(--sd-page-wide) inner, so the cap here adds the gutters back in. */
 .page {
   flex: 1;
-  max-width: calc(1120px + 56px);
+  max-width: calc(var(--sd-page-wide) + 2 * var(--sd-page-pad-x));
   width: 100%;
   margin: 0 auto;
-  padding: 34px 28px 96px;
+  padding: var(--sd-page-pad-y) var(--sd-page-pad-x) 72px;
 }

@@ -9,7 +9,7 @@ const meta = {
   component: Button,
   args: { children: "Resume", variant: "secondary", onClick: fn() },
   argTypes: {
-    variant: { control: "inline-radio", options: ["ghost", "secondary", "pill", "tinted"] },
+    variant: { control: "inline-radio", options: ["ghost", "secondary", "pill", "tinted", "primary"] },
     tone: { control: "select", options: [undefined, ...TONES] },
   },
 } satisfies Meta<typeof Button>;
@@ -27,6 +27,8 @@ export const Secondary: Story = {
 export const Ghost: Story = { args: { variant: "ghost", children: "← Previous" } };
 
 export const Pill: Story = { args: { variant: "pill", children: "Next →" } };
+
+export const Primary: Story = { args: { variant: "primary", children: "Continue learning" } };
 
 export const Tinted: Story = { args: { variant: "tinted", tone: "teal", children: "Check it out" } };
 

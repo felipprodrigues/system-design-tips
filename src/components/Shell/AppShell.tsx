@@ -1,32 +1,22 @@
 import Link from "next/link";
 import BuyMeACoffee from "../Support/BuyMeACoffee";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
-import NewContentToast from "./NewContentToast";
-import TopTabs from "./TopTabs";
-import styles from "./AppShell.module.css";
+import ShellFrame from "./ShellFrame";
+import SidebarNav from "./SidebarNav";
 
-/* The persistent frame: one bar for the whole site, so nav lives in exactly one
-   place instead of being re-rendered by every page's own header. Pages supply
-   only their content. */
 export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className={styles.shell}>
-      <header className={styles.bar}>
-        <Link href="/" className={styles.brand}>
-          System Design Bits
-        </Link>
-
-        <TopTabs />
-
-        <div className={styles.controls}>
+    <ShellFrame
+      brand={<Link href="/">System Design Bits</Link>}
+      controls={
+        <>
           <BuyMeACoffee />
           <ThemeToggle />
-        </div>
-      </header>
-
-      <NewContentToast />
-
-      <main className={styles.main}>{children}</main>
-    </div>
+        </>
+      }
+      sidebar={<SidebarNav />}
+    >
+      {children}
+    </ShellFrame>
   );
 }

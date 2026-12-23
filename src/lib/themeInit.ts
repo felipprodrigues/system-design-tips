@@ -1,0 +1,1 @@
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.setAttribute("data-theme",t);var c=JSON.parse(localStorage.getItem("sd-nav-collapsed")||"[]");if(Array.isArray(c)&&c.indexOf("sidebar")>-1)document.documentElement.setAttribute("data-sidebar","collapsed")}catch(e){}})()`;

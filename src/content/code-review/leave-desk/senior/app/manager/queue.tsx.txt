@@ -1,0 +1,43 @@
+'use client';
+
+import { useState, useTransition } from 'react';
+import { formatDays, formatISODate } from '@/lib/dates';
+import type { TimeOffRequest, User } from '@/lib/db';
+import { approveRequest, rejectRequest } from './actions';
+
+type QueueItem = TimeOffRequest & { user: User };
+
+export function TeamQueue({ requests }: { requests: QueueItem[] }) {
+  if (requests.length === 0) return <p>Nothing waiting for you.</p>;
+
+  return (
+    <ul>
+      {requests.map((request, index) => (
+        <RequestRow key={index} request={request} />
+      ))}
+    </ul>
+  );
+}
+
+function RequestRow({ request }: { request: QueueItem }) {
+  const [reason, setReason] = useState('');
+  const [pending, startTransition] = useTransition();
+
+  return (
+    <li>
+      <strong>{request.user.name}</strong> · {request.type} · {formatISODate(request.startDate)} – {formatISODate(request.endDate)} ·{' '}
+      {formatDays(request.days)}
+      {request.note ? <p>{request.note}</p> : null}
+      <button type="button" disabled={pending} onClick={() => startTransition(() => approveRequest(request.id))}>
+        Approve
+      </button>
+      <label>
+        Reason for rejecting
+        <input value={reason} onChange={(e) => setReason(e.target.value)} />
+      </label>
+      <button type="button" disabled={pending || !reason.trim()} onClick={() => startTransition(() => rejectRequest(request.id, reason))}>
+        Reject
+      </button>
+    </li>
+  );
+}

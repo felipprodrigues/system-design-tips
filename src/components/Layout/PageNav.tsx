@@ -15,7 +15,7 @@ export default function PageNav({
   label,
 }: PageNavProps) {
   return (
-    <nav className={styles.nav}>
+    <nav aria-label="Concept pagination" className={styles.nav}>
       {prevHref ? (
         <Link href={prevHref} className={styles.btn}>
           ← Previous

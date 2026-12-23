@@ -12,6 +12,9 @@ import {
 import type { QuizCard } from "@/components";
 import type { Definition } from "@/design-system";
 import type { TitledText } from "@/types/content";
+import { headingIds } from "./headings";
+
+const h = headingIds["horizontal-vs-vertical-scaling"];
 
 const quizCards: QuizCard[] = [
   {
@@ -157,7 +160,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             Why This Exists
           </p>
-          <h2 className="sd-h2">Why Capacity Is A Design Decision</h2>
+          <h2 id={h["why-capacity-is-a-design-decision"]} className="sd-h2">Why Capacity Is A Design Decision</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
@@ -183,7 +186,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             Think Of It Like
           </p>
-          <h2 className="sd-h2">One Fast Cashier, Or Four Registers</h2>
+          <h2 id={h["one-fast-cashier-or-four-registers"]} className="sd-h2">One Fast Cashier, Or Four Registers</h2>
 
           <div className="sd-prose">
             <p>
@@ -248,7 +251,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             Key Terms
           </p>
-          <h2 className="sd-h2">The Vocabulary Of Growth</h2>
+          <h2 id={h["the-vocabulary-of-growth"]} className="sd-h2">The Vocabulary Of Growth</h2>
 
           <div className="sd-stack">
             {terms.map((t) => (
@@ -264,7 +267,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             The Shape Of It
           </p>
-          <h2 className="sd-h2">Stateless Servers Behind A Load Balancer</h2>
+          <h2 id={h["stateless-servers-behind-a-load-balancer"]} className="sd-h2">Stateless Servers Behind A Load Balancer</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <svg
@@ -357,7 +360,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             Seen In The Wild
           </p>
-          <h2 className="sd-h2">How Real Systems Pick A Direction</h2>
+          <h2 id={h["how-real-systems-pick-a-direction"]} className="sd-h2">How Real Systems Pick A Direction</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
@@ -365,7 +368,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             Common Mistakes
           </p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
         </div>
 
@@ -373,7 +376,7 @@ export default function Concept01() {
           <p className="sd-eyebrow">
             Try It Yourself
           </p>
-          <h2 className="sd-h2">Find The State That Has To Move</h2>
+          <h2 id={h["find-the-state-that-has-to-move"]} className="sd-h2">Find The State That Has To Move</h2>
 
           <div className="sd-callout sd-callout-accent">
             Think of an app you use that clearly has millions of users, like a messaging app. Ask yourself: could this possibly be running on one giant machine? What would have to be true about how it stores your <strong className="sd-strong">logged-in state</strong> for it to spread your requests across many servers safely? Write down one thing you think has to live outside any single server for that to work.

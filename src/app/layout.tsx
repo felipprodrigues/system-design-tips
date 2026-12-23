@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, IBM_Plex_Mono, Public_Sans } from "next/font/googl
 import Script from "next/script";
 import AppShell from "@/components/Shell/AppShell";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { THEME_INIT_SCRIPT } from "@/lib/themeInit";
 import "./globals.css";
 
 const fontDisplay = Bricolage_Grotesque({
@@ -59,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           id="theme-init"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`,
+            __html: THEME_INIT_SCRIPT,
           }}
         />
       </body>

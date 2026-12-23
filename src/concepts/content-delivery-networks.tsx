@@ -12,6 +12,9 @@ import { hl } from "@/lib/highlight";
 import type { Definition, DiagramEdgeProps } from "@/design-system";
 import type { ExampledColumn } from "@/types/content";
 import type { AccentNodeProps, ExampledColumnProps, FurtherReading, NamedStep } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["content-delivery-networks"];
 
 const quizCards: QuizCard[] = [
   {
@@ -315,13 +318,13 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Why This Exists</p>
-          <h2 className="sd-h2">One Server Cannot Be Near Everybody</h2>
+          <h2 id={h["one-server-cannot-be-near-everybody"]} className="sd-h2">One Server Cannot Be Near Everybody</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Think Of It Like</p>
-          <h2 className="sd-h2">One Press, Or A Shop In Every Town</h2>
+          <h2 id={h["one-press-or-a-shop-in-every-town"]} className="sd-h2">One Press, Or A Shop In Every Town</h2>
 
           <div className="sd-prose">
             <p>
@@ -335,7 +338,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Shape Of It</p>
-          <h2 className="sd-h2">Origin Pull: One Miss, Then Hits</h2>
+          <h2 id={h["origin-pull-one-miss-then-hits"]} className="sd-h2">Origin Pull: One Miss, Then Hits</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <p className="sd-figure-caption">The first user in a region pays for everyone who follows</p>
@@ -367,7 +370,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Anatomy</p>
-          <h2 className="sd-h2">The Six Pieces</h2>
+          <h2 id={h["the-six-pieces"]} className="sd-h2">The Six Pieces</h2>
 
           <div className="sd-grid-2">
             {anatomy.map((a) => (
@@ -385,7 +388,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Concept</p>
-          <h2 className="sd-h2">How The Edge Actually Works</h2>
+          <h2 id={h["how-the-edge-actually-works"]} className="sd-h2">How The Edge Actually Works</h2>
 
           <div className="sd-stack">
             {concept.map((step, i) => (
@@ -404,7 +407,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Terms</p>
-          <h2 className="sd-h2">The Vocabulary Of The Edge</h2>
+          <h2 id={h["the-vocabulary-of-the-edge"]} className="sd-h2">The Vocabulary Of The Edge</h2>
 
           <div className="sd-grid-2">
             {terms.map((t) => (
@@ -418,7 +421,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Worked Example</p>
-          <h2 className="sd-h2">Origin Pull vs Origin Push</h2>
+          <h2 id={h["origin-pull-vs-origin-push"]} className="sd-h2">Origin Pull vs Origin Push</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 12, alignItems: "stretch" }}>
             <ModeCard item={modeCompare[0]} />
@@ -437,7 +440,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Shape Of It</p>
-          <h2 className="sd-h2">The Floor Under Every Round Trip</h2>
+          <h2 id={h["the-floor-under-every-round-trip"]} className="sd-h2">The Floor Under Every Round Trip</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <p className="sd-figure-caption">Round-trip latency against distance, before your server does any work at all</p>
@@ -480,7 +483,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Counterpoint</p>
-          <h2 className="sd-h2">What Benefits, And What Does Not</h2>
+          <h2 id={h["what-benefits-and-what-does-not"]} className="sd-h2">What Benefits, And What Does Not</h2>
 
           <div className="sd-grid-2">
             <FitColumn title="Great fit" color="var(--sd-teal)" items={goodFit} />
@@ -500,7 +503,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Reference</p>
-          <h2 className="sd-h2">How Each Kind Of Content Caches</h2>
+          <h2 id={h["how-each-kind-of-content-caches"]} className="sd-h2">How Each Kind Of Content Caches</h2>
 
           <div style={{ background: "var(--sd-surface)", border: "1px solid var(--sd-border)", borderRadius: 12, overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 760 }}>
@@ -537,7 +540,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Failure Mode</p>
-          <h2 className="sd-h2">The Stale Asset After A Deploy</h2>
+          <h2 id={h["the-stale-asset-after-a-deploy"]} className="sd-h2">The Stale Asset After A Deploy</h2>
 
           <div className="sd-prose">
             <p>
@@ -561,7 +564,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Counterpoint</p>
-          <h2 className="sd-h2">A Shield, Not A Capacity Plan</h2>
+          <h2 id={h["a-shield-not-a-capacity-plan"]} className="sd-h2">A Shield, Not A Capacity Plan</h2>
 
           <div className="sd-prose">
             <p>
@@ -579,19 +582,19 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Seen In The Wild</p>
-          <h2 className="sd-h2">Edges You Use Every Day</h2>
+          <h2 id={h["edges-you-use-every-day"]} className="sd-h2">Edges You Use Every Day</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Points</p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints.map(hl)} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Common Mistakes</p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -601,7 +604,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Try It Yourself</p>
-          <h2 className="sd-h2">Find The Edge In A Site You Already Use</h2>
+          <h2 id={h["find-the-edge-in-a-site-you-already-use"]} className="sd-h2">Find The Edge In A Site You Already Use</h2>
 
           <div className="sd-callout sd-callout-accent">
             Open your browser&rsquo;s network tab on any site you use daily. Find a static asset, an image, a CSS file, a JS bundle, and look at its response headers for <strong className="sd-strong">cache-control, age, or an x-cache header</strong> naming a hit. Then find one clearly personalized response, like an account page, and notice it has either no caching header or a very short one. Write one sentence explaining why the difference has to be that way.
@@ -610,7 +613,7 @@ export default function Concept07ContentDeliveryNetworks() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Further Reading</p>
-          <h2 className="sd-h2">Where To Go Deeper</h2>
+          <h2 id={h["where-to-go-deeper"]} className="sd-h2">Where To Go Deeper</h2>
 
           <div className="sd-stack">
             {furtherReading.map((r) => (

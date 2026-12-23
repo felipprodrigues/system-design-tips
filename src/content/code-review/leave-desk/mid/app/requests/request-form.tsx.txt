@@ -1,0 +1,58 @@
+'use client';
+
+import { useActionState, useState } from 'react';
+import { formatDays } from '@/lib/dates';
+import { submitRequest, type RequestState } from './actions';
+
+function previewDays(start: string, end: string) {
+  if (!start || !end) return 0;
+  let days = 0;
+  for (const day = new Date(start); day <= new Date(end); day.setDate(day.getDate() + 1)) {
+    if (day.getDay() !== 0 && day.getDay() !== 6) days++;
+  }
+  return days;
+}
+
+export function RequestForm() {
+  const [state, formAction, pending] = useActionState<RequestState, FormData>(submitRequest, {});
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const days = previewDays(startDate, endDate);
+
+  return (
+    <form action={formAction}>
+      <label>
+        Type
+        <select name="type" required defaultValue="vacation">
+          <option value="vacation">Vacation</option>
+          <option value="personal">Personal</option>
+          <option value="sick">Sick</option>
+        </select>
+      </label>
+      <label>
+        First day
+        <input type="date" name="startDate" required value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+      </label>
+      <label>
+        Last day
+        <input type="date" name="endDate" required value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+      </label>
+      <label>
+        Note (optional)
+        <textarea name="note" maxLength={200} rows={2} />
+      </label>
+      <input type="hidden" name="days" value={days} />
+      <p>Working days: {formatDays(days)}</p>
+      <button type="submit" disabled={pending}>
+        {pending ? 'Sending…' : 'Request time off'}
+      </button>
+      {state.error ? (
+        <p role="alert" className="error">
+          {state.error}
+        </p>
+      ) : (
+        <p role="status">{state.message}</p>
+      )}
+    </form>
+  );
+}

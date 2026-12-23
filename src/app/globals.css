@@ -14,7 +14,15 @@ html {
 html,
 body {
   max-width: 100vw;
+}
+
+html {
   overflow-x: hidden;
+}
+
+/* clip, not hidden: hidden makes body a scroll container and breaks position: sticky */
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -159,6 +167,17 @@ html[data-theme="light"] {
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  :focus-visible {
+    outline: 2px solid var(--sd-accent);
+    outline-offset: 2px;
+  }
+  html {
+    scroll-padding-top: calc(var(--sd-chrome-h) + 16px);
+  }
+  h2[id],
+  [id]:target {
+    scroll-margin-top: calc(var(--sd-chrome-h) + 16px);
   }
   body {
     @apply bg-background text-foreground;

@@ -13,6 +13,9 @@ import type { QuizCard } from "@/components";
 import type { Definition } from "@/design-system";
 import type { CompareColumn } from "@/types/content";
 import type { KindNode, StyleProfile } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["api-design"];
 
 const quizCards: QuizCard[] = [
   {
@@ -171,13 +174,13 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Why This Exists</p>
-          <h2 className="sd-h2">The Argument This Concept Ends</h2>
+          <h2 id={h["the-argument-this-concept-ends"]} className="sd-h2">The Argument This Concept Ends</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Think Of It Like</p>
-          <h2 className="sd-h2">Three Ways To Order Food</h2>
+          <h2 id={h["three-ways-to-order-food"]} className="sd-h2">Three Ways To Order Food</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, alignItems: "stretch" }}>
             {styles.map((st) => (
@@ -195,7 +198,7 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Concept</p>
-          <h2 className="sd-h2">What Each Style Actually Does</h2>
+          <h2 id={h["what-each-style-actually-does"]} className="sd-h2">What Each Style Actually Does</h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             {styles.map((st) => (
@@ -219,7 +222,7 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Terms</p>
-          <h2 className="sd-h2">The Vocabulary Of An API Contract</h2>
+          <h2 id={h["the-vocabulary-of-an-api-contract"]} className="sd-h2">The Vocabulary Of An API Contract</h2>
 
           <div className="sd-grid-2">
             {terms.map((t) => (
@@ -233,7 +236,7 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Worked Example</p>
-          <h2 className="sd-h2">Fetching A User&rsquo;s Profile With Their Last 3 Posts</h2>
+          <h2 id={h["fetching-a-users-profile-with-their-last-3-posts"]} className="sd-h2">Fetching A User&rsquo;s Profile With Their Last 3 Posts</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 12, alignItems: "stretch" }}>
             <div style={{ background: "var(--sd-surface2)", border: "1px solid var(--sd-border)", borderRadius: 10, overflow: "hidden" }}>
@@ -272,7 +275,7 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Shape Of It</p>
-          <h2 className="sd-h2">Where Each Style Typically Sits In One System</h2>
+          <h2 id={h["where-each-style-typically-sits-in-one-system"]} className="sd-h2">Where Each Style Typically Sits In One System</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <svg
@@ -321,7 +324,7 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Putting It Together</p>
-          <h2 className="sd-h2">Which API Style Fits Your Caller?</h2>
+          <h2 id={h["which-api-style-fits-your-caller"]} className="sd-h2">Which API Style Fits Your Caller?</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <svg
@@ -373,19 +376,19 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Seen In The Wild</p>
-          <h2 className="sd-h2">Who Picked What, And Why</h2>
+          <h2 id={h["who-picked-what-and-why"]} className="sd-h2">Who Picked What, And Why</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Points</p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Common Mistakes</p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -395,7 +398,7 @@ export default function Concept08() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Try It Yourself</p>
-          <h2 className="sd-h2">Count The Round Trips</h2>
+          <h2 id={h["count-the-round-trips"]} className="sd-h2">Count The Round Trips</h2>
 
           <div className="sd-callout sd-callout-accent">
             Pick a screen in an app you use that clearly combines data from more than one resource, like a profile page showing a user plus their recent activity. Sketch what the <strong className="sd-strong">REST version</strong> would need (how many endpoints, how many round trips) versus a <strong className="sd-strong">single GraphQL query</strong> for the same screen, and name one reason an internal team building that same feature&rsquo;s backend services might use <strong className="sd-strong">gRPC</strong> between them instead of either.

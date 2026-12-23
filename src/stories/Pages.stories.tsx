@@ -27,7 +27,7 @@ export const Roadmap: Story = {
   render: () => (
     <AppShell>
       <IndexLayout params={params}>
-        <Overview questionCount={prepSections.length} />
+        <Overview />
       </IndexLayout>
     </AppShell>
   ),

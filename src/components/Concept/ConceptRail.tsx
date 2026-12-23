@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { studiesForConcept } from "@/lib/caseStudies";
+import LinkRow from "../Shell/LinkRow";
 import { bySlug } from "@/lib/concepts";
 import type { ConceptSlugProps } from "./types";
 import styles from "./Concept.module.css";
@@ -19,17 +20,16 @@ export default function ConceptRail({ slug }: ConceptSlugProps) {
   return (
     <aside className={styles.rail} aria-label="Related reading">
       {related.length > 0 && (
-        <section className={styles.railCard}>
+        <section className={styles.railSection}>
           <h2 className={styles.railTitle}>Related concepts</h2>
           <ul className={styles.railList}>
             {related.map(({ concept, group }) => (
               <li key={concept.slug}>
-                <Link href={`/concepts/${concept.slug}`} className={styles.railLink}>
-                  <span className={styles.railLinkTitle}>{concept.title}</span>
-                  <span className={styles.railLinkMeta}>
-                    {group.title} · {concept.minutes} min
-                  </span>
-                </Link>
+                <LinkRow
+                  href={`/concepts/${concept.slug}`}
+                  title={concept.title}
+                  meta={`${group.title} · ${concept.minutes} min`}
+                />
               </li>
             ))}
           </ul>
@@ -37,24 +37,17 @@ export default function ConceptRail({ slug }: ConceptSlugProps) {
       )}
 
       {studies.length > 0 && (
-        <section className={styles.railCard}>
+        <section className={styles.railSection}>
           <h2 className={styles.railTitle}>Related case studies</h2>
           <ul className={styles.railList}>
             {studies.map((study) => (
               <li key={study.url}>
-                {/* Outbound to the original write-up, so it opens away from the page. */}
-                <a
+                <LinkRow
                   href={study.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.railLink}
-                >
-                  <span className={styles.railLinkTitle}>{study.title}</span>
-                  <span className={styles.railLinkMeta}>
-                    {study.company}
-                    {study.kind ? ` · ${study.kind}` : ""}
-                  </span>
-                </a>
+                  title={study.title}
+                  meta={`${study.company}${study.kind ? ` · ${study.kind}` : ""}`}
+                  external
+                />
               </li>
             ))}
           </ul>

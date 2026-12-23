@@ -1,0 +1,174 @@
+.skip {
+  position: fixed;
+  top: 8px;
+  left: -9999px;
+  z-index: var(--sd-z-skip);
+  padding: 8px 16px;
+  background: var(--sd-surface);
+  color: var(--sd-text);
+  border: 1px solid var(--sd-border-strong);
+  border-radius: var(--sd-radius-sm);
+}
+
+.skip:focus {
+  left: 8px;
+}
+
+.bar {
+  box-sizing: border-box;
+  height: var(--sd-chrome-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 var(--sd-page-pad-x);
+  background: var(--sd-bg);
+  border-bottom: 1px solid var(--sd-border);
+  position: sticky;
+  top: 0;
+  z-index: var(--sd-z-header);
+  color: var(--sd-text);
+}
+
+@media (max-width: 760px) {
+  .bar {
+    padding: 0 16px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+  font-family: var(--sd-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sd-text);
+}
+
+.brand a {
+  color: var(--sd-text);
+  text-decoration: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--sd-text);
+}
+
+.controls > :not(dialog) {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sd-radius-sm);
+  background: transparent;
+  color: var(--sd-text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.iconBtn:hover {
+  background: var(--sd-surface2);
+}
+
+.toggle {
+  composes: iconBtn;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  display: none;
+}
+
+.trigger {
+  composes: iconBtn;
+  width: 40px;
+  height: 40px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.body {
+  display: block;
+}
+
+.sidebar {
+  display: none;
+}
+
+.rail {
+  display: none;
+}
+
+.content {
+  min-width: 0;
+}
+
+.content:focus {
+  outline: none;
+}
+
+@media (min-width: 960px) {
+  .body {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+  }
+
+  :root[data-sidebar="collapsed"] .body {
+    grid-template-columns: 57px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: block;
+    position: sticky;
+    align-self: start;
+    top: var(--sd-chrome-h);
+    height: calc(100vh - var(--sd-chrome-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--sd-surface);
+    border-right: 1px solid var(--sd-border);
+  }
+
+  :root[data-sidebar="collapsed"] .full {
+    display: none;
+  }
+
+  :root[data-sidebar="collapsed"] .rail {
+    display: block;
+  }
+
+  .toggle {
+    display: inline-flex;
+  }
+
+  .trigger {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconBtn {
+    transition: none;
+  }
+}

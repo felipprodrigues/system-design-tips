@@ -12,7 +12,7 @@ import CaseStudiesPage, { metadata as caseStudiesMetadata } from "../case-studie
 import InterviewQAPage, { metadata as interviewMetadata } from "./interview-qa/page";
 import IndexLayout from "./layout";
 import styles from "./layout.module.css";
-import Home from "./page";
+import { metadata as homeMetadata } from "./page";
 
 vi.mock("node:fs", async (importOriginal) => {
   const actual = await importOriginal<typeof Fs>();
@@ -58,25 +58,11 @@ describe("(index) layout", () => {
   });
 });
 
-describe("/ (roadmap)", () => {
-  test("announces the real number of interview questions", () => {
-    atRoute("/");
-    renderWithStorage(<Home />);
-    expect(screen.getByText(`${realCount} questions`)).toBeDefined();
-  });
-
-  test("the count follows the document, however many sections it has", () => {
-    withDocument(DOC(3));
-    atRoute("/");
-    renderWithStorage(<Home />);
-    expect(screen.getByText("3 questions")).toBeDefined();
-  });
-
-  test("an empty document reads as zero questions rather than failing", () => {
-    withDocument("");
-    atRoute("/");
-    renderWithStorage(<Home />);
-    expect(screen.getByText("0 questions")).toBeDefined();
+describe("/ (overview)", () => {
+  test("metadata is canonical to / with the approved title and description", () => {
+    expect(homeMetadata.title).toEqual({ absolute: "System Design Bits: learn frontend system design by doing" });
+    expect(homeMetadata.alternates?.canonical).toBe("/");
+    expect(homeMetadata.openGraph).toMatchObject({ type: "website", url: "/" });
   });
 });
 

@@ -1,4 +1,4 @@
-/* Run: npm test
+/* Run: pnpm test
    The topic mapping is hand-maintained numbers, so the one thing that rots is
    coverage: a question added to the document with no topic listed, or a number
    claimed by two topics. */

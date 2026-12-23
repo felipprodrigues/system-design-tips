@@ -2,6 +2,7 @@
 
 import { groups, reading, type ConceptEntry, type ConceptGroup } from "./concepts";
 import { pageMinutes, pages } from "./content";
+import { formatMinutes } from "./minutes";
 import { statusOf, useLearned, useVisited, type Status } from "./progress";
 
 export interface ConceptProgress {
@@ -103,10 +104,4 @@ export function useRoadmap(): Roadmap {
   return deriveRoadmap(useLearned(), useVisited());
 }
 
-/** "3h 15m" / "45m" — minutes are never shown past an hour. */
-export function formatMinutes(total: number): string {
-  if (total < 60) return `${total}m`;
-  const hours = Math.floor(total / 60);
-  const minutes = total % 60;
-  return minutes ? `${hours}h ${minutes}m` : `${hours}h`;
-}
+export { formatMinutes };

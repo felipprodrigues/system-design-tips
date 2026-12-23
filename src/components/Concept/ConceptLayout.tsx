@@ -1,20 +1,25 @@
+import Toc from "../Shell/Toc";
+import type { ConceptHeading } from "@/concepts/headings";
 import styles from "./Concept.module.css";
 
 interface ConceptLayoutProps {
   children: React.ReactNode;
   rail: React.ReactNode;
+  toc?: readonly Pick<ConceptHeading, "id" | "title">[];
 }
 
-/* Content column plus a sticky rail. Separate from PageLayout, which the
-   walkthrough and other single-column pages still use unchanged. The content
-   wrapper is a div, not a main: AppShell already renders the page's main, and
-   below 1040px this wrapper becomes `display: contents` so the rail can slot in
-   above the closing quiz. */
-export default function ConceptLayout({ children, rail }: ConceptLayoutProps) {
+export default function ConceptLayout({ children, rail, toc }: ConceptLayoutProps) {
+  const hasToc = toc !== undefined && toc.length > 0;
   return (
     <div className={styles.layout}>
-      <div className={styles.content}>{children}</div>
-      {rail}
+      <div className={styles.content}>
+        {hasToc && <Toc items={toc} part="narrow" />}
+        {children}
+      </div>
+      <div className={styles.aside}>
+        {hasToc && <Toc items={toc} part="wide" />}
+        {rail}
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { groups } from "./concepts";
 
 /** Canonical origin. Every canonical URL and sitemap entry is built from it. */
 export const SITE_URL = "https://systemdesignbits.vercel.app";
-export const SITE_NAME = "System Design Roadmap";
+export const SITE_NAME = "System Design Bits";
 
 const bySlug = new Map(groups.flatMap((g) => g.concepts.map((l) => [l.slug, l] as const)));
 

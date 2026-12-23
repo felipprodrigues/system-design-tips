@@ -1,0 +1,106 @@
+import 'server-only';
+import { formatDays } from './dates';
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: 'member' | 'manager';
+  passwordHash: string;
+  balanceDays: number;
+};
+
+export type LeaveType = 'vacation' | 'sick' | 'personal';
+
+export type TimeOffRequest = {
+  id: string;
+  userId: string;
+  type: LeaveType;
+  startDate: string;
+  endDate: string;
+  days: number;
+  note: string;
+  status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+  decidedBy?: string;
+  rejectionReason?: string;
+  createdAt: string;
+};
+
+export class DomainError extends Error {}
+
+type Store = { users: User[]; requests: TimeOffRequest[] };
+
+function seed(): Store {
+  return {
+    users: [
+      { id: 'u_alice', name: 'Alice', email: 'alice@example.com', role: 'member', passwordHash: '<hash>', balanceDays: 15 },
+      { id: 'u_bob', name: 'Bob', email: 'bob@example.com', role: 'member', passwordHash: '<hash>', balanceDays: 3 },
+      { id: 'u_dan', name: 'Dan', email: 'dan@example.com', role: 'member', passwordHash: '<hash>', balanceDays: 8 },
+      { id: 'u_carol', name: 'Carol', email: 'carol@example.com', role: 'manager', passwordHash: '<hash>', balanceDays: 20 },
+    ],
+    requests: [
+      { id: 'r_100', userId: 'u_bob', type: 'sick', startDate: '2026-12-09', endDate: '2026-12-10', days: 2, note: 'Physio after knee surgery', status: 'approved', decidedBy: 'u_carol', createdAt: '2026-12-08T11:00:00.000Z' },
+      { id: 'r_101', userId: 'u_alice', type: 'personal', startDate: '2026-12-14', endDate: '2026-12-15', days: 2, note: '', status: 'approved', decidedBy: 'u_carol', createdAt: '2026-11-20T12:00:00.000Z' },
+      { id: 'r_102', userId: 'u_alice', type: 'vacation', startDate: '2026-12-21', endDate: '2026-12-24', days: 4, note: 'Family trip', status: 'pending', createdAt: '2026-12-01T14:10:00.000Z' },
+      { id: 'r_103', userId: 'u_bob', type: 'vacation', startDate: '2027-01-04', endDate: '2027-01-08', days: 5, note: '', status: 'pending', createdAt: '2026-12-02T09:30:00.000Z' },
+      { id: 'r_104', userId: 'u_dan', type: 'sick', startDate: '2026-12-18', endDate: '2026-12-18', days: 1, note: 'Oncology follow-up, please keep private', status: 'pending', createdAt: '2026-12-03T17:45:00.000Z' },
+    ],
+  };
+}
+
+const globalForStore = globalThis as unknown as { __leaveStore?: Store };
+const store = (globalForStore.__leaveStore ??= seed());
+
+export const db = {
+  // In-memory stand-in for a DB transaction. `fn` must stay synchronous: an `await` inside
+  // would let other requests interleave and the rollback would no longer be all-or-nothing.
+  transaction<T>(fn: () => T): T {
+    const snapshot = structuredClone(store);
+    try {
+      return fn();
+    } catch (error) {
+      Object.assign(store, snapshot);
+      throw error;
+    }
+  },
+
+  findUser(id: string) {
+    return store.users.find((user) => user.id === id);
+  },
+
+  findRequest(id: string) {
+    return store.requests.find((request) => request.id === id);
+  },
+
+  listUserRequests(userId: string) {
+    return store.requests.filter((request) => request.userId === userId).sort((a, b) => b.startDate.localeCompare(a.startDate));
+  },
+
+  listPendingRequests() {
+    return store.requests.filter((request) => request.status === 'pending').sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  },
+
+  listApprovedInMonth(month: string) {
+    return store.requests.filter((request) => request.status === 'approved' && request.startDate <= `${month}-31` && request.endDate >= `${month}-01`);
+  },
+
+  createRequest(data: Omit<TimeOffRequest, 'id' | 'status' | 'createdAt'>) {
+    const request: TimeOffRequest = { ...data, id: `r_${crypto.randomUUID().slice(0, 8)}`, status: 'pending', createdAt: new Date().toISOString() };
+    store.requests.push(request);
+    return request;
+  },
+
+  updateRequest(id: string, patch: Partial<Pick<TimeOffRequest, 'status' | 'decidedBy' | 'rejectionReason'>>) {
+    const request = store.requests.find((r) => r.id === id);
+    if (!request) throw new Error(`Unknown request ${id}`);
+    Object.assign(request, patch);
+  },
+
+  adjustBalance(userId: string, deltaDays: number) {
+    if (!Number.isInteger(deltaDays)) throw new Error(`Invalid day count: ${deltaDays}`);
+    const user = store.users.find((u) => u.id === userId);
+    if (!user) throw new Error(`Unknown user ${userId}`);
+    if (user.balanceDays + deltaDays < 0) throw new DomainError(`Not enough balance: ${user.name} has ${formatDays(user.balanceDays)}.`);
+    user.balanceDays += deltaDays;
+  },
+};

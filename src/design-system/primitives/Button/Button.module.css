@@ -46,7 +46,7 @@
 
 .secondary:not(:disabled):hover {
   border-color: var(--ds-tone, var(--sd-accent));
-  color: var(--ds-tone, var(--sd-accent));
+  color: var(--ds-tone, var(--sd-accent-text));
 }
 
 .pill {
@@ -76,4 +76,18 @@
 
 .tinted:not(:disabled):hover {
   border-color: var(--ds-tone, var(--sd-accent));
+}
+
+.primary {
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--sd-radius-sm);
+  background: color-mix(in srgb, var(--sd-accent) 82%, black);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--sd-accent) 70%, black);
 }

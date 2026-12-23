@@ -17,7 +17,7 @@ import { Section, Prose, Callout, Figure, Diagram, QuizSection, QuizCarousel } f
 | Primitives | `primitives/` | `Eyebrow` `Heading` `Text` `Strong` `Highlight` `Prose` `Card` `Callout` `PanelNote` `Figure` `Badge` `Chip` `ChipGroup` `Button` `buttonStyles` `IconButton` `NumberBadge` `DataTable` `ProgressBar` |
 | Patterns | `patterns/` | `Section` `QuizSection` `PullQuote` `DefinitionList` `NumberedItem` `DotList` `ComparisonCard` `Versus` `Banner` |
 | Diagram | `diagram/` | `Diagram` `ArrowMarker` `DiagramNode` `DiagramEdge` `Lifelines` `Message` |
-| Re-exports | `index.ts` | `Hero` `Breadcrumb` `PageNav` `PageLayout` `ConceptLayout` `QuizCarousel` `SidePanel` `PanelSection` `MarkerList` `Term` `DeepDiveButton` `ThemeToggle` `ProgressRing`, still in `src/components` |
+| Re-exports | `index.ts` | `Hero` `Breadcrumb` `PageNav` `PageLayout` `ConceptLayout` `QuizCarousel` `SidePanel` `PanelSection` `MarkerList` `Term` `DeepDiveButton` `ThemeToggle`, still in `src/components` |
 
 Feature components that read app data (`Dashboard`, `PrepBrowser`, `CaseStudyBrowser`,
 `ConceptRail`, `AppShell`…) are not part of the design system; they are in Storybook
@@ -61,7 +61,7 @@ file uses it, it stays in that file.
 - **Check authored arrays with `satisfies`, not an annotation.** `const terms = [...]
   satisfies Definition[]` rejects a misspelled key but keeps the literal types that
   `key={t.title}` needs.
-- **Type-only imports are `import type { ... }` statements.** `npm test` runs
+- **Type-only imports are `import type { ... }` statements.** `pnpm test` runs
   `src/lib/*` and `src/app/frontend/data.ts` directly in Node, which erases those
   statements entirely but cannot resolve `@/` or a type imported as a value.
 - `src/concepts/types.ts` is safe there because only `.tsx` files are concepts. Anything
@@ -120,8 +120,8 @@ still (or no longer) alive. Box names must be unique within a step.
 ## Storybook
 
 ```bash
-npm run storybook        # http://localhost:6006
-npm run build-storybook  # static build in storybook-static/
+pnpm run storybook        # http://localhost:6006
+pnpm run build-storybook  # static build in storybook-static/
 ```
 
 Sidebar: **Design System** (Introduction, Foundations, Primitives, Patterns, Diagram),
@@ -141,13 +141,13 @@ Sidebar: **Design System** (Introduction, Foundations, Primitives, Patterns, Dia
 
 ## Quality gates
 
-`npm run check` runs all three, and CI runs each before the build.
+`pnpm run check` runs all three, and CI runs each before the build.
 
 | Script | What it enforces |
 | --- | --- |
-| `npm run lint` | ESLint with `--max-warnings=0`, so nothing is a soft warning. |
-| `npm run typecheck` | Route types (`next typegen`), exact CSS-module types, then `tsc -p tsconfig.typecheck.json` over every `.ts`/`.tsx` in `src/app` and `src/design-system`, tests and stories included. |
-| `npm test` | The data checks, the read-time check and every Vitest file. |
+| `pnpm run lint` | ESLint with `--max-warnings=0`, so nothing is a soft warning. |
+| `pnpm run typecheck` | Route types (`next typegen`), exact CSS-module types, then `tsc -p tsconfig.typecheck.json` over every `.ts`/`.tsx` in `src/app` and `src/design-system`, tests and stories included. |
+| `pnpm test` | The data checks, the read-time check and every Vitest file. |
 
 Lint rules that carry a decision, not a style:
 
@@ -168,7 +168,7 @@ code changes first.
 
 ## Tests
 
-`npm test` runs everything CI runs. Added to it:
+`pnpm test` runs everything CI runs. Added to it:
 
 | File | What it guarantees |
 | --- | --- |
@@ -246,7 +246,7 @@ the component, so migrating resolves it:
 - **27 eyebrow clones.** Module CSS has 27 mono, uppercase label rules with small
   differences in size (9.5–12px) and tracking (0.04–0.16em). `Eyebrow` has three.
 - **Ghost button padding** is `9px 16px` (PageNav), `8px 18px` (QuizCarousel) and
-  `6px 13px` (DeepDiveButton). `Button variant="ghost"` is `8px 16px`.
+  `6px 13px` (DeepDiveButton). `Button variant="ghost"` is `8px 16px`. `Button variant="primary"` is the one filled variant: `10px 20px`, 14px/600, `--sd-radius-sm`, `--sd-accent` mixed 82% into black (70% on hover) with `#fff` text, which keeps white text above 4.5:1 in both themes.
 - **Radii** in use: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16 and 999px. There are now tokens
   for 4, 8, 10, 12, 16 and 999; new CSS uses only those.
 - **One styled-jsx block** (`relational-vs-nosql.tsx`, a card hover). It is the only
@@ -263,8 +263,144 @@ the component, so migrating resolves it:
 ## Gotchas
 
 - **Never put a story, test or other `.tsx` file in `src/concepts/`.** `scripts/read-time.mjs`
-  treats every `.tsx` there as a concept and `npm test` fails on the stale read-time map.
+  treats every `.tsx` there as a concept and `pnpm test` fails on the stale read-time map.
   Concept stories and tests live in `src/stories/`; shared concept types in `types.ts`.
 - **Marker ids are document-global.** Two diagrams on one page need two `ArrowMarker` ids.
 - **Every named export of a `.stories.tsx` is a story.** Shared fixtures go in a plain
   module (`src/stories/pageFixtures.tsx`).
+
+## Layout and tokens
+
+Shell tokens live in `:root` of `src/styles/tokens.css`, are catalogued in
+`foundations/tokens.ts` and shown in Storybook under Foundations, Shell Tokens.
+
+| Token | Value | Purpose and rule |
+| --- | --- | --- |
+| `--sd-page-wide` | `1120px` | Content max width of the Wide variant. Replaces the 1120 literals. |
+| `--sd-chrome-h` | `56px` | Fixed header height. The single sticky offset for header, sidebar, TOC and scroll margins. |
+| `--sd-z-header` | `20` | Stacking of the sticky header. |
+| `--sd-z-skip` | `30` | Stacking of the skip link, above the header. A dialog uses the top layer and needs no z-index. |
+| `--sd-accent-text` | `#708bf7` dark, `#3952b8` light | Accent-coloured text only, never a fill. At least 4.5:1 on bg, surface, surface2 and the accent-wash composites in both themes (`src/styles/contrast.test.ts`). |
+
+`--sd-page-max` stays `900px`.
+
+Component-specific layout values (documented, not tokens):
+
+- Sidebar: 252px wide, 1px `border-right`.
+- TOC: 252px wide.
+- Column gap: 32px.
+- Content gutters: `--sd-page-pad-x` (24px; 16px at 760px and below).
+- Page vertical padding: top `--sd-page-pad-y` (56px), bottom 72px.
+- Prose measure: `--sd-page-max` (900px).
+
+## Breakpoints and sticky rules
+
+Media queries cannot read custom properties, so these are documented literals.
+
+- 1320px: the TOC column shows at and above. Derived: 24 + 252 + 1 + 24 + 720 + 32 + 252 + 24, about 1305.
+- 960px: persistent sidebar at and above, drawer below.
+- 760px: mobile gutters of 16px (existing literal kept).
+
+Sticky rules. Exactly one sticky layer: the header, `top: 0`, `z-index: var(--sd-z-header)`.
+
+- Sidebar: sticky, `top: var(--sd-chrome-h)`, `height: calc(100vh - var(--sd-chrome-h))`, `overflow-y: auto`, `overscroll-behavior: contain`.
+- TOC aside: sticky, `top: calc(var(--sd-chrome-h) + 16px)`, `max-height: calc(100vh - var(--sd-chrome-h) - 32px)`, `overflow-y: auto`.
+- Scroll offset: `html { scroll-padding-top }` and `h2[id], [id]:target { scroll-margin-top }`, both `calc(var(--sd-chrome-h) + 16px)`, in `src/app/globals.css`. No `scroll-behavior: smooth`.
+- Focus: one global `:focus-visible { outline: 2px solid var(--sd-accent); outline-offset: 2px; }` in `globals.css`. `--sd-accent` is at least 3:1 on every surface in both themes.
+- Reduced motion: every transition has a `prefers-reduced-motion: reduce` rule.
+
+## Layout variants
+
+- Standard: `--sd-page-max` centred in the region right of the sidebar, no TOC.
+- Documentation: prose column of `--sd-page-max` plus a 252px TOC aside from 1320px. Below that the TOC becomes an On this page disclosure.
+- Wide / Interactive: `--sd-page-wide`, fluid, no right sidebar. The sidebar is open by default at 960px and above and collapsible by a header toggle whose state is session-only.
+- Group disclosure in the sidebar persists in `localStorage` key `sd-nav-collapsed`.
+
+### Table of contents and link rows
+
+`Shell/Toc` renders one list twice: a wide `nav` ("On this page", mono 11px title, not a heading) from 1320px, and a `details` disclosure ("On this page, collapsed") below it. The hidden copy is `display: none`. Links are plain `#id` anchors, 13px/500, 32px min height; the current link carries `aria-current="location"` and a 2px `--sd-accent` bar over the 1px `--sd-border` track. `TocScrollSpy` (client) sets it from an IntersectionObserver rooted below `--sd-chrome-h` and closes the disclosure when a link is used. Scroll-spy band: a heading is current while it is within the top 40% of the viewport below the header (IntersectionObserver rootMargin `-<chrome-h> 0px -60% 0px`; the 60% is component-specific).
+
+`Shell/LinkRow` is the shared row: 13px/500 title, optional mono 11px meta, 6px 12px padding, 32px min height, `--sd-surface2` on hover, no divider, no card. LinkRow: 12px gap between title and meta (component-specific, equals the nav row horizontal padding).
+
+## Navigation
+
+### SidebarNav
+
+`src/components/Shell/SidebarNav.tsx` (server part), `NavGroup.tsx`, `NavLink.tsx`, `NavStatus.tsx` (client), styles in `SidebarNav.module.css`. Data comes from `navTree` in `src/lib/navigation.ts`. Storybook: `Shell/SidebarNav`. Tests: `SidebarNav.test.tsx`.
+
+Contract:
+
+- `<nav aria-label="Learning path">`, padding `12px 8px 24px`. One root `ul`; every L1 `li` after the first has a 1px `--sd-border` top divider with 4px margin and 4px padding. At most three nested `ul` levels. Summaries hold only text, an aria-hidden 12px chevron and a visually hidden count; no link, button, role or `aria-expanded`.
+- L1 link section (Frontend System Design, Interview Q&A, About; `NavGroup.href`, `items: []`): plain row link, 13px sans / 600 / `--sd-text`, 32px min height, padding 6px 12px, no chevron or count; hover `--sd-surface2`; current as below.
+- L1 collapsible (System Design Concepts, JavaScript and interactive practice, Applied learning and case studies, What's new): `summary` 13px sans / 600 / `--sd-text`, sentence case. DOM and visual order: label, chevron. There is no visible count; groups with concept slugs keep a visually hidden ", 0 of 7 learned" after the label for screen readers. The chevron sits at the right end.
+- L2 group (concept groups): mono 11px / 600 / uppercase / 0.09em / `--sd-muted` summary, 32px min height, chevron first (12px box), label, count at the right. Container `margin-left: 12px`, 1px `--sd-border` left guide. Text becomes `--sd-text` on hover and when it holds the current page.
+- L3 item rows: 13px / 1.35 / 500, `--sd-muted`, padding 6px 12px, min-height 32px, `--sd-radius-sm`. Lists nested under a row (case study shelves) use `margin-left: 12px; padding-left: 8px` and a 1px `--sd-border` left guide (component-specific values: 12px indent step, 8px nested padding, 4px divider step, 12/8/24 nav padding). Row gap: 8px between label and meta. Item rows show no reading time. The progress percent in the footer uses mono 11px / 500, tabular-nums.
+- The Library tally row is a non-collapsible footer under a divider (`secondary-resources`, no summary). The Method lives in Applied learning and case studies, before Case studies and LinkedIn skills. Weights are 400/500/600 only.
+- States: hover is `--sd-surface2` with `--sd-text`. Current page is `aria-current="page"` on exactly one link (exact pathname match, never on `announcement` items), `--sd-text`. Nested rows: `--sd-surface2` background and weight 600. Level 1 links and rail icons: a 1px `--sd-accent` inset ring. No left bar. The group holding the current item opens on navigation (it is removed from the collapsed list) but can be closed by hand afterwards, and stays closed until the next navigation. The chevron rotates 90deg through `details[open] > summary > .chevron` only (0.15s ease).
+- Progress line (concept links under a category): the guide line is drawn per article, not per list. Each concept row is `position: relative` with a 2px `::before` segment at the list edge (`left: -8px`, full row height, so multiline labels are covered and consecutive segments touch with no gap): `--sd-border` by default, `--sd-done` when the concept is learned (`data-progress="done"`, from `statusOf(...) === "done"`, so visited-only never counts). A fully learned category therefore shows one continuous `--sd-done` line, and out-of-order reading fills only the articles read. The segment ignores `aria-current`, hover and focus. Lists without concept slugs (Exercises, What's new) keep the plain 1px `--sd-border` guide. Each status keeps a visually hidden text suffix.
+- Disclosure: server HTML renders every group open so links are crawlable. After hydration `NavGroup` applies `sd-nav-collapsed` by setting `details.open` only. The active group is never collapsed.
+- Motion: 0.15s ease on color, background and chevron, removed under `prefers-reduced-motion: reduce`.
+- The sidebar container (width, sticky, overflow) belongs to the shell, not to SidebarNav.
+
+### Header, drawer and shell frame
+
+`src/components/Shell/ShellFrame.tsx` (client) composes `SkipLink`, `ShellHeader`, `NavDrawer` and the sidebar region around `main#main` (tabIndex -1). Brand, controls and sidebar are passed as ReactNode slots. Styles: `ShellFrame.module.css`, `NavDrawer.module.css`. Storybook: `Shell/Header`, `Shell/NavDrawer`, `Shell/Layouts`. Tests: `ShellFrame.test.tsx`, `NavDrawer.test.tsx`.
+
+- Header: sticky, `--sd-chrome-h` high, never wraps, padding `0 --sd-page-pad-x` (`0 16px` at max-width 760px). Text and icons use `--sd-text`. Brand is mono 12px / 600 / 0.1em / uppercase.
+- Sidebar toggle (960px and up): fixed name "Navigation sidebar", `aria-expanded`, `aria-controls="shell-sidebar"`, 32px target. Collapsed state is remembered: the reserved id `sidebar` in the `sd-nav-collapsed` list (not a nav group). The `theme-init` script in `layout.tsx` sets `data-sidebar="collapsed"` on `html` before paint and CSS keys the layout off it; the toggle writes it too. Server HTML is expanded. Moving focus: if focus was inside the sidebar region the toggle takes it.
+- Sections: `navTree` groups carry a `section` (`general`, `learn`, `practice`, `footer`). General has no heading, Learn and Practice get a mono 11px uppercase muted heading (component-specific, same recipe as the old group summary). Level 1 rows (links and group summaries) show a 16px lucide icon, 13px/500 text, `--sd-text`; the current link is outlined with a 1px `--sd-accent` inset ring. Concept categories are level 1 groups with their concept links nested. General is Overview, The Method, Case studies and About. LinkedIn skills is not in the sidebar. The footer holds overall progress (`ProgressBar` plus percent), What's new and an external Support link, pushed to the bottom of the sidebar. Search, Roadmap and Playground are not exposed because those routes do not exist yet.
+- Icon rail (collapsed, 960px and up): grid column 57px (component-specific: 56px plus the 1px border; items 40px, 16px icons, 8px padding). `RailNav` (client) renders one icon per top-level `navTree` entry from `navIcons.ts` (neutral `Route` fallback): links keep `aria-current="page"` with the 1px accent inset ring, collapsible groups are buttons (`aria-expanded="false"`, `aria-controls="shell-sidebar"`) that expand the sidebar and open that group. Each item has an `aria-label` equal to the label and a Base UI Tooltip (`role="tooltip"`, `--sd-surface`, 1px `--sd-border-strong`, `--sd-z-header`) that shows on hover and keyboard focus and closes on Escape. No width animation.
+- Drawer trigger (below 960px): fixed name "Open navigation", `aria-haspopup="dialog"`, no `aria-expanded`, 40x40. The drawer is a native modal `<dialog>` (`min(320px, calc(100vw - 48px))`), 0.15s slide and backdrop fade, no motion under `prefers-reduced-motion`. It closes on Esc, backdrop click, route change and when `(min-width: 960px)` matches. Focus returns to the opener, or to the sidebar toggle (viewport change) or `main#main` (route change) when the opener is hidden.
+- Frame: grid `252px minmax(0, 1fr)` from 960px, sidebar region sticky under the header with `--sd-surface` and a `--sd-border` right edge. `main` has no max-width and no padding; pages own both.
+- Skip link: off-screen until focused, then fixed at 8px / 8px, `--sd-z-skip`.
+
+Icon buttons (drawer trigger, sidebar toggle, close) are transparent with no border, `--sd-radius-sm` radius, `--sd-surface2` on hover with a 0.15s transition (removed under `prefers-reduced-motion`), and 16px icons. Header controls use an 8px gap and a 32px min-height. The drawer head has 8px padding with the close button right-aligned. Standard width decision: list and filter pages (`/`, `/about`, `/interview-qa`, `/case-studies`) use `--sd-page-wide` inside `--sd-page-pad-x` gutters, 56px top and 72px bottom padding.
+
+Breadcrumb: sits above each page's own wrapper, so it carries the page gutter itself (`--sd-page-pad-x` each side, 14px top and bottom) and is capped at `--sd-page-wide` plus both gutters, centred. It no longer touches the sidebar.
+
+## Overview page
+
+The home page (`/`) is built in `src/components/Overview/`. Top to bottom: a hero (eyebrow "Your learning workspace", the h1
+"Learn system design by building a solid foundation.", a lede and two actions: "Continue learning" (or "Start learning"
+on a first visit, `tinted` link to `roadmap.next`) and "Explore topics", a `secondary` link to `#topics`); a stat strip,
+one `Card` holding a `dl` of four items (icon, value, label) split by 1px `--sd-border` dividers: concepts, guides,
+exercises (the `PRACTICE` count in `interviewPrep.ts`) and total reading time; a two-column row with the "Continue
+learning" card (`OverviewStart`, client: concept title, "category · Chapter NN", a `tinted` Resume link, "~N min left"
+as the concept's read time, and a `ProgressBar` with percent for that concept's section) and the "Your learning path"
+card (`LearningPath`, client: an `ol` with one step per group, `NumberBadge` or a lucide `Check` when the group is
+done, "Done" or "Next" under the label, `--sd-accent-wash` behind the Next step); and "Browse by topic"
+(`section#topics`), one `Card` per group in `concepts.ts` (lucide icon in `--ds-tone`, short label and one-line blurb
+from `categories.ts`, h3 title that is the stretched link to the group's first concept, `ArrowRight`). All counts
+derive from `concepts.ts`, `content.ts`, `interviewPrep.ts` and `deriveRoadmap`.
+
+Width and gutters come from the `(index)` layout (`--sd-page-wide` inside the page gutters, 56px top and 72px bottom), the same column as `/about` and `/interview-qa`; Overview adds no cap or horizontal padding of its own and pulls its top padding from 56px to 24px with a negative top margin. Component-specific values: hero max-width 640px with 12px gaps; stat strip is four equal columns, 28px icon, 20px/600 value, 13px muted label, 8px by 24px item padding; two-column row with a 16px gap; learning path steps are equal columns with a 1px `--sd-border-strong` connector; topic grid is `repeat(auto-fill, minmax(180px, 1fr))` with a 12px gap so five cards fit one row on a wide column; section gap 28px; step label 13px/600, step state 12px, progress percent 13px, all muted or `--sd-text`, "Next" in `--sd-accent-text`, "Done" in `--sd-text` beside the check; steps sit in one row (`grid-auto-flow: column`) and the connector is a 1px line from badge edge to badge edge, offset 25px from the step top and 20px in from each step centre to clear the 26px `NumberBadge` `lg`. Below 900px the stats go two per row and the row stacks; at 520px stats stack and the path becomes a vertical list. Hover raises the card border to the tone, focus-visible outlines the card, motion is off under `prefers-reduced-motion`. The hero is two columns (text 1.1fr, art 0.9fr, 24px gap) with a 44px/700 title that breaks after "design"; hero buttons are `primary` and `secondary` with 12px by 20px padding, 15px text and 16px icons. `OverviewIllustration` is a decorative `aria-hidden` inline SVG: three stacked rhombus layers filled from `--sd-accent` mixed into `--sd-surface`, a dashed `--sd-accent` link per chip, and four chips (`--sd-surface`, `--sd-border`, `--sd-radius-md`, 8px by 14px, 14px/600 text, a 14px-blur shadow mixed from `--sd-text` at 10%). It is hidden below 900px. "View all topics" is not built.
+
+Group to icon to tone (`categories.ts`):
+
+| Group | Icon | Tone |
+| --- | --- | --- |
+| Fundamentals | `Box` | accent |
+| Scaling and Trade-offs | `Layers` | violet |
+| Communication and APIs | `CodeXml` | teal |
+| Data Storage and Management Strategies | `Database` | warm |
+| System Design 101 | `Route` | pink |
+
+`done` is reserved for completion and is not a category colour.
+
+Deviation: cards use the `Card` `--sd-surface2` background, not the mockup's white. A white card would need a
+`Card` variant proposal.
+
+Storybook: `Pages/Overview` (first visit, returning, part done with the path showing Done and Next).
+
+## Documentation layout
+
+Concept pages use the Documentation variant (`ConceptLayout`). The article column is `minmax(0, var(--sd-page-max))`. From 1320px a 252px right aside (32px gap) is sticky at `top: calc(var(--sd-chrome-h) + 16px)` and holds the wide table of contents, then Related reading. Below 1320px it is one column: the collapsed table of contents is the first thing in the article and Related reading is a band after it. DOM order equals visual order: no CSS `order`, no `display: contents`. The table of contents comes from `headings[slug]` (items with `toc: false` excluded) and is server-rendered by `src/app/concepts/[slug]/page.tsx`; a concept without an entry has none.
+
+## Retired
+
+- Top tabs: replaced by `SidebarNav`.
+- New-content toast: replaced by the "What's new" list on the overview page.
+- Dashboard roadmap page and its local banner, button, badge and card copies: replaced by Overview.
+- Orphaned localStorage keys (no migration): `sd-collapsed`, `sd-announced:*`.
+
+Sticky requires no scroll-container ancestor: body uses `overflow-x: clip`, never `hidden`; dialogs inside `.controls` must keep the UA `display: none` when closed.

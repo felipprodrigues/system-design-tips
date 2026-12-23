@@ -11,6 +11,9 @@ import { hl } from "@/lib/highlight";
 import type { Definition, Lane, LifelinesProps } from "@/design-system";
 import type { NamedStep, SequenceMessageProps } from "./types";
 import type { CompareColumn, FlowStep } from "@/types/content";
+import { headingIds } from "./headings";
+
+const h = headingIds["caching-strategies"];
 
 const quizCards: QuizCard[] = [
   {
@@ -189,13 +192,13 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Why This Exists</p>
-          <h2 className="sd-h2">Why The Hardest Part Is Not The Caching</h2>
+          <h2 id={h["why-the-hardest-part-is-not-the-caching"]} className="sd-h2">Why The Hardest Part Is Not The Caching</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Think Of It Like</p>
-          <h2 className="sd-h2">A Cheat Sheet Of Your Bank Balance</h2>
+          <h2 id={h["a-cheat-sheet-of-your-bank-balance"]} className="sd-h2">A Cheat Sheet Of Your Bank Balance</h2>
 
           <div className="sd-prose">
             <p>
@@ -209,7 +212,7 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Concept</p>
-          <h2 className="sd-h2">The Pieces That Make Up A Caching Decision</h2>
+          <h2 id={h["the-pieces-that-make-up-a-caching-decision"]} className="sd-h2">The Pieces That Make Up A Caching Decision</h2>
 
           <div className="sd-stack">
             {concept.map((step, i) => (
@@ -228,7 +231,7 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Terms</p>
-          <h2 className="sd-h2">The Vocabulary Of A Second Copy</h2>
+          <h2 id={h["the-vocabulary-of-a-second-copy"]} className="sd-h2">The Vocabulary Of A Second Copy</h2>
 
           <div className="sd-grid-2">
             {terms.map((t) => (
@@ -242,7 +245,7 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Worked Example</p>
-          <h2 className="sd-h2">Write-Through vs Write-Back</h2>
+          <h2 id={h["write-through-vs-write-back"]} className="sd-h2">Write-Through vs Write-Back</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 12, alignItems: "stretch" }}>
             <div style={{ background: "var(--sd-surface2)", border: "1px solid var(--sd-border)", borderRadius: 10, overflow: "hidden" }}>
@@ -281,7 +284,7 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Shape Of It</p>
-          <h2 className="sd-h2">Cache-Aside On A Read</h2>
+          <h2 id={h["cache-aside-on-a-read"]} className="sd-h2">Cache-Aside On A Read</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10, alignItems: "stretch" }}>
             {cacheAsideSteps.map((step, i) => (
@@ -302,7 +305,7 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Failure Mode</p>
-          <h2 className="sd-h2">When The Cache Stops Absorbing Load</h2>
+          <h2 id={h["when-the-cache-stops-absorbing-load"]} className="sd-h2">When The Cache Stops Absorbing Load</h2>
 
           <p className="sd-eyebrow-sub">Stampede: a popular key expires</p>
 
@@ -358,19 +361,19 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Seen In The Wild</p>
-          <h2 className="sd-h2">Where The Read-To-Write Ratio Pays</h2>
+          <h2 id={h["where-the-read-to-write-ratio-pays"]} className="sd-h2">Where The Read-To-Write Ratio Pays</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Points</p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints.map(hl)} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Common Mistakes</p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -380,7 +383,7 @@ export default function Concept09() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Try It Yourself</p>
-          <h2 className="sd-h2">Two Ways To Keep It Fresh</h2>
+          <h2 id={h["two-ways-to-keep-it-fresh"]} className="sd-h2">Two Ways To Keep It Fresh</h2>
 
           <div className="sd-callout sd-callout-accent">
             Pick a piece of data in an app you use that changes rarely but is read constantly, like a user&rsquo;s display name or a product&rsquo;s description. Sketch out, in a sentence each, how you&rsquo;d cache it with a <strong className="sd-strong">TTL</strong> versus with <strong className="sd-strong">explicit invalidation on write</strong>, and name one scenario where each approach would show a user outdated information.

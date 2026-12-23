@@ -10,6 +10,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { TaggedCard } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["communication-patterns"];
 
 const quizCards: QuizCard[] = [
   {
@@ -173,7 +176,7 @@ export default function Concept06() {
           <p className="sd-eyebrow">
             The Big Picture
           </p>
-          <h2 className="sd-h2">Pull vs. Push</h2>
+          <h2 id={h["pull-vs-push"]} className="sd-h2">Pull vs. Push</h2>
 
           <div className="sd-prose">
             <p>In a <strong className="sd-strong">pull</strong> model, the client owns the schedule — it asks repeatedly and accepts that most answers will be “nothing changed.” In a <strong className="sd-strong">push</strong> model, the server owns the timing — it calls the moment something happens, and the client’s job is just to be reachable.</p>
@@ -214,7 +217,7 @@ export default function Concept06() {
           <p className="sd-eyebrow">
             The Spectrum
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["five-ways-to-learn-about-a-change"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, marginRight: 10, verticalAlign: "middle", background: "rgba(76, 110, 245,0.15)", color: "var(--sd-accent)" }}>
               Patterns
             </span>
@@ -248,7 +251,7 @@ export default function Concept06() {
           <p className="sd-eyebrow">
             Reference
           </p>
-          <h2 className="sd-h2">Every Option, Side by Side</h2>
+          <h2 id={h["every-option-side-by-side"]} className="sd-h2">Every Option, Side by Side</h2>
 
           <div className="sd-prose">
             <p>
@@ -336,7 +339,7 @@ export default function Concept06() {
           <p className="sd-eyebrow">
             Fault Tolerance
           </p>
-          <h2 className="sd-h2">Webhook Delivery Isn’t Guaranteed</h2>
+          <h2 id={h["webhook-delivery-isnt-guaranteed"]} className="sd-h2">Webhook Delivery Isn’t Guaranteed</h2>
 
           <div className="sd-prose">
             <p>

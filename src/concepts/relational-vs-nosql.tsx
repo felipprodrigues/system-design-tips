@@ -11,6 +11,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { Definition } from "@/design-system";
+import { headingIds } from "./headings";
+
+const h = headingIds["relational-vs-nosql"];
 
 const quizCards: QuizCard[] = [
   {
@@ -173,7 +176,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Think Of It Like
           </p>
-          <h2 className="sd-h2">A Filing Cabinet Or A Shelf Of Boxes</h2>
+          <h2 id={h["a-filing-cabinet-or-a-shelf-of-boxes"]} className="sd-h2">A Filing Cabinet Or A Shelf Of Boxes</h2>
 
           <div className="sd-prose">
             <p>
@@ -189,7 +192,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Model 01
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["integrity-first"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(76, 110, 245,0.15)", color: "var(--sd-accent)", marginRight: 10, verticalAlign: "middle" }}>
               Relational
             </span>
@@ -247,7 +250,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Model 02
           </p>
-          <h2 className="sd-h2">
+          <h2 id={h["scaling-and-performance"]} className="sd-h2">
             <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", padding: "2px 9px", borderRadius: 4, background: "rgba(127, 147, 242,0.12)", color: "var(--sd-teal)", marginRight: 10, verticalAlign: "middle" }}>
               NoSQL
             </span>
@@ -289,7 +292,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Key Terms
           </p>
-          <h2 className="sd-h2">The Vocabulary Of The Trade-off</h2>
+          <h2 id={h["the-vocabulary-of-the-trade-off"]} className="sd-h2">The Vocabulary Of The Trade-off</h2>
 
           <div className="sd-stack">
             {terms.map((t) => (
@@ -305,7 +308,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Reference
           </p>
-          <h2 className="sd-h2">Deciding Between Models</h2>
+          <h2 id={h["deciding-between-models"]} className="sd-h2">Deciding Between Models</h2>
 
           <div className="sd-prose">
             <p>The choice is rarely about &quot;which technology is better&quot; and always about &quot;what constraints are you trying to satisfy.&quot;</p>
@@ -339,7 +342,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Putting It Together
           </p>
-          <h2 className="sd-h2">Choosing SQL vs NoSQL By Access Pattern</h2>
+          <h2 id={h["choosing-sql-vs-nosql-by-access-pattern"]} className="sd-h2">Choosing SQL vs NoSQL By Access Pattern</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <svg
@@ -410,7 +413,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Seen In The Wild
           </p>
-          <h2 className="sd-h2">How Real Systems Actually Choose</h2>
+          <h2 id={h["how-real-systems-actually-choose"]} className="sd-h2">How Real Systems Actually Choose</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
@@ -418,7 +421,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Key Points
           </p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints} columns={2} />
         </div>
 
@@ -426,7 +429,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Common Mistakes
           </p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -438,7 +441,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Try It Yourself
           </p>
-          <h2 className="sd-h2">Two Features, Two Shapes</h2>
+          <h2 id={h["two-features-two-shapes"]} className="sd-h2">Two Features, Two Shapes</h2>
 
           <div className="sd-callout sd-callout-accent">
             Pick an app you use daily and guess its data model for two features: the core <strong className="sd-strong">account and billing data</strong> (would you want strict consistency there?) and its <strong className="sd-strong">activity feed or notifications</strong> (does that need cross-entity JOINs, or mostly fast lookups by a known key?). Notice how the two features probably want different database shapes, even inside the same product.
@@ -449,7 +452,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Practice
           </p>
-          <h2 className="sd-h2">Exercises</h2>
+          <h2 id={h["exercises"]} className="sd-h2">Exercises</h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {exercises.map((ex) => (
@@ -491,7 +494,7 @@ export default function Concept01Module02() {
           <p className="sd-eyebrow">
             Summary
           </p>
-          <h2 className="sd-h2">Structure vs. Flexibility</h2>
+          <h2 id={h["structure-vs-flexibility"]} className="sd-h2">Structure vs. Flexibility</h2>
 
           <div className="sd-callout sd-callout-green">
             Relational databases prioritize the correctness of complex data relationships, while NoSQL databases prioritize performance and flexibility for specific, high-velocity use cases. Choosing between them requires a clear understanding of your read/write patterns and the degree of consistency your system demands. We&rsquo;ll build on this by exploring how to{" "}

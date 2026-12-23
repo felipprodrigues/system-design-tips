@@ -6,16 +6,16 @@ import FrontendDesign from "@/app/frontend/FrontendDesign";
 import PaginatedListSync from "@/app/linkedin-skills/PaginatedListSync";
 import Walkthrough from "@/app/walkthrough/Walkthrough";
 import { Hero, LearnedToggle, PrepBrowser } from "@/components";
-import Dashboard from "@/components/Dashboard/Dashboard";
+import Overview from "@/components/Overview/Overview";
 import AppShell from "@/components/Shell/AppShell";
-import { announcementSeen, frontendDeeper, linkedInDeeper, prepSections } from "./pageFixtures";
+import { frontendDeeper, linkedInDeeper, prepSections } from "./pageFixtures";
 
 const params = Promise.resolve({});
 
 const meta = {
   title: "Pages/Site",
   component: AppShell,
-  parameters: { layout: "fullscreen", localStorage: announcementSeen },
+  parameters: { layout: "fullscreen" },
   args: { children: null },
 } satisfies Meta<typeof AppShell>;
 
@@ -27,7 +27,7 @@ export const Roadmap: Story = {
   render: () => (
     <AppShell>
       <IndexLayout params={params}>
-        <Dashboard questionCount={prepSections.length} />
+        <Overview questionCount={prepSections.length} />
       </IndexLayout>
     </AppShell>
   ),

@@ -11,6 +11,9 @@ import { hl } from "@/lib/highlight";
 import type { Definition, DiagramEdgeProps } from "@/design-system";
 import type { ExampledColumn } from "@/types/content";
 import type { AccentNodeProps, ExampledColumnProps, FurtherReading, NamedStep } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["rate-limiting"];
 
 const quizCards: QuizCard[] = [
   {
@@ -264,13 +267,13 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Why This Exists</p>
-          <h2 className="sd-h2">Why One Client Can Become Everyone&rsquo;s Outage</h2>
+          <h2 id={h["why-one-client-can-become-everyones-outage"]} className="sd-h2">Why One Client Can Become Everyone&rsquo;s Outage</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Think Of It Like</p>
-          <h2 className="sd-h2">A Data Plan, And The Night Before It Resets</h2>
+          <h2 id={h["a-data-plan-and-the-night-before-it-resets"]} className="sd-h2">A Data Plan, And The Night Before It Resets</h2>
 
           <div className="sd-prose">
             <p>
@@ -284,7 +287,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Shape Of It</p>
-          <h2 className="sd-h2">A Layered Limiter In Front Of An API</h2>
+          <h2 id={h["a-layered-limiter-in-front-of-an-api"]} className="sd-h2">A Layered Limiter In Front Of An API</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <p className="sd-figure-caption">Cheap and coarse at the edge, precise and shared deeper in</p>
@@ -311,7 +314,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Anatomy</p>
-          <h2 className="sd-h2">The Six Pieces</h2>
+          <h2 id={h["the-six-pieces"]} className="sd-h2">The Six Pieces</h2>
 
           <div className="sd-grid-2">
             {anatomy.map((a) => (
@@ -329,7 +332,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Concept</p>
-          <h2 className="sd-h2">Four Algorithms And What Each One Forgives</h2>
+          <h2 id={h["four-algorithms-and-what-each-one-forgives"]} className="sd-h2">Four Algorithms And What Each One Forgives</h2>
 
           <div className="sd-stack">
             {concept.map((step, i) => (
@@ -348,7 +351,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Terms</p>
-          <h2 className="sd-h2">The Vocabulary Of Saying No Politely</h2>
+          <h2 id={h["the-vocabulary-of-saying-no-politely"]} className="sd-h2">The Vocabulary Of Saying No Politely</h2>
 
           <div className="sd-grid-2">
             {terms.map((t) => (
@@ -362,7 +365,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Worked Example</p>
-          <h2 className="sd-h2">Token Bucket vs Leaky Bucket</h2>
+          <h2 id={h["token-bucket-vs-leaky-bucket"]} className="sd-h2">Token Bucket vs Leaky Bucket</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 12, alignItems: "stretch" }}>
             <BucketCard item={bucketCompare[0]} />
@@ -381,7 +384,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">The Shape Of It</p>
-          <h2 className="sd-h2">Token Bucket, One Request At A Time</h2>
+          <h2 id={h["token-bucket-one-request-at-a-time"]} className="sd-h2">Token Bucket, One Request At A Time</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <p className="sd-figure-caption">The refill runs on the clock, not on the request</p>
@@ -407,7 +410,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Failure Mode</p>
-          <h2 className="sd-h2">The Fixed Window&rsquo;s Boundary Burst</h2>
+          <h2 id={h["the-fixed-windows-boundary-burst"]} className="sd-h2">The Fixed Window&rsquo;s Boundary Burst</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <p className="sd-figure-caption">A limit of 100 per window, and a client that knows where the boundary is</p>
@@ -446,7 +449,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Reference</p>
-          <h2 className="sd-h2">Which Algorithm Fits Which Job</h2>
+          <h2 id={h["which-algorithm-fits-which-job"]} className="sd-h2">Which Algorithm Fits Which Job</h2>
 
           <div style={{ background: "var(--sd-surface)", border: "1px solid var(--sd-border)", borderRadius: 12, overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 760 }}>
@@ -480,7 +483,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Failure Mode</p>
-          <h2 className="sd-h2">One True Limit Across Many Servers</h2>
+          <h2 id={h["one-true-limit-across-many-servers"]} className="sd-h2">One True Limit Across Many Servers</h2>
 
           <div className="sd-prose">
             <p>
@@ -504,7 +507,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Counterpoint</p>
-          <h2 className="sd-h2">Who The Limit Is Actually Counting</h2>
+          <h2 id={h["who-the-limit-is-actually-counting"]} className="sd-h2">Who The Limit Is Actually Counting</h2>
 
           <div className="sd-prose">
             <p>
@@ -522,19 +525,19 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Seen In The Wild</p>
-          <h2 className="sd-h2">Limits You&rsquo;ve Probably Hit</h2>
+          <h2 id={h["limits-youve-probably-hit"]} className="sd-h2">Limits You&rsquo;ve Probably Hit</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Points</p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints.map(hl)} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Common Mistakes</p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -544,7 +547,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Try It Yourself</p>
-          <h2 className="sd-h2">Guess The Algorithm Behind A Limit You&rsquo;ve Hit</h2>
+          <h2 id={h["guess-the-algorithm-behind-a-limit-youve-hit"]} className="sd-h2">Guess The Algorithm Behind A Limit You&rsquo;ve Hit</h2>
 
           <div className="sd-callout sd-callout-accent">
             Pick an API you&rsquo;ve used, or just the app you use most. From its documented behaviour, guess which algorithm it likely uses: does it <strong className="sd-strong">allow a short burst</strong>, or is the rate perfectly smooth? Then sketch, in one sentence each, how a fixed window counter and a token bucket would behave differently if you sent 100 requests in the first second of every minute, every minute, for an hour.
@@ -553,7 +556,7 @@ export default function Concept03RateLimiting() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Further Reading</p>
-          <h2 className="sd-h2">Where To Go Deeper</h2>
+          <h2 id={h["where-to-go-deeper"]} className="sd-h2">Where To Go Deeper</h2>
 
           <div className="sd-stack">
             {furtherReading.map((r) => (

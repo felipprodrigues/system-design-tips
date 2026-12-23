@@ -10,7 +10,6 @@ export { default as ThemeToggle } from "./ThemeToggle/ThemeToggle";
 export { default as Term } from "./Term/Term";
 export { default as MarkerList } from "./MarkerList/MarkerList";
 export { default as Hero } from "./Layout/Hero";
-export { default as Dashboard } from "./Dashboard/Dashboard";
 export { default as ConceptHeader } from "./Concept/ConceptHeader";
 export { default as ConceptLayout } from "./Concept/ConceptLayout";
 export { default as ConceptRail } from "./Concept/ConceptRail";

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import AppShell from "@/components/Shell/AppShell";
 import type { ConceptSlugProps } from "@/components/Concept/types";
-import { announcementSeen, CONCEPT_SLUGS, ConceptPage, loadConcept, type ConceptPageProps } from "./pageFixtures";
+import { CONCEPT_SLUGS, ConceptPage, loadConcept, type ConceptPageProps } from "./pageFixtures";
 
 function ConceptRoute({ slug, Body }: ConceptSlugProps & Partial<Pick<ConceptPageProps, "Body">>) {
   return <AppShell>{Body ? <ConceptPage slug={slug} Body={Body} /> : null}</AppShell>;
@@ -11,7 +11,7 @@ function ConceptRoute({ slug, Body }: ConceptSlugProps & Partial<Pick<ConceptPag
 const meta = {
   title: "Pages/Concept",
   component: ConceptRoute,
-  parameters: { layout: "fullscreen", localStorage: announcementSeen },
+  parameters: { layout: "fullscreen" },
   args: { slug: "horizontal-vs-vertical-scaling" },
   argTypes: { slug: { control: "select", options: CONCEPT_SLUGS }, Body: { table: { disable: true } } },
   loaders: [async ({ args }) => ({ Body: await loadConcept(args.slug) })],

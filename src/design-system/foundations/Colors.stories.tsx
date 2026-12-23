@@ -9,6 +9,7 @@ const GROUPS: (Pick<TokenDoc, "group"> & { title: string })[] = [
   { group: "diagram", title: "Diagram hues (blue family; the names are historical)" },
   { group: "status", title: "Status" },
   { group: "destination", title: "Destination hues" },
+  { group: "code", title: "Code (IDE palette, plain identifiers stay --sd-text)" },
 ];
 
 function Swatches({ group }: Pick<TokenDoc, "group">) {

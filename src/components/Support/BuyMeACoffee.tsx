@@ -2,9 +2,9 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import { SUPPORT_URL } from "@/lib/navigation";
 import styles from "./BuyMeACoffee.module.css";
 
-const BMC_URL = "https://buymeacoffee.com/devrodrigus";
 
 /* Native <dialog> — showModal() gives the backdrop, Esc-to-close and focus
    trapping for free, so there is no modal library here. */
@@ -46,7 +46,7 @@ export default function BuyMeACoffee() {
             height={220}
             className={styles.qr}
           />
-          <a className={styles.link} href={BMC_URL} target="_blank" rel="noopener noreferrer">
+          <a className={styles.link} href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
             <Image src="/bmc-logo.svg" alt="" width={32} height={46} className={styles.logo} />
             <span className={styles.linkText}>Buy me a coffee</span>
           </a>

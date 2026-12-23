@@ -11,6 +11,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { Definition } from "@/design-system";
+import { headingIds } from "./headings";
+
+const h = headingIds["cap-theorem"];
 
 const quizCards: QuizCard[] = [
   {
@@ -201,13 +204,13 @@ export default function Concept03() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Why This Exists</p>
-          <h2 className="sd-h2">The Decision You Cannot Opt Out Of</h2>
+          <h2 id={h["the-decision-you-cannot-opt-out-of"]} className="sd-h2">The Decision You Cannot Opt Out Of</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Think Of It Like</p>
-          <h2 className="sd-h2">Two Stores, One Inventory Count, One Phone Line</h2>
+          <h2 id={h["two-stores-one-inventory-count-one-phone-line"]} className="sd-h2">Two Stores, One Inventory Count, One Phone Line</h2>
 
           <div className="sd-prose">
             <p>
@@ -226,7 +229,7 @@ export default function Concept03() {
           <p className="sd-eyebrow">
             The Framework
           </p>
-          <h2 className="sd-h2">Defining the Three Pillars</h2>
+          <h2 id={h["defining-the-three-pillars"]} className="sd-h2">Defining the Three Pillars</h2>
 
           <div className="sd-grid-3">
             {[
@@ -318,7 +321,7 @@ export default function Concept03() {
           <p className="sd-eyebrow">
             The Trade-off
           </p>
-          <h2 className="sd-h2">CP vs. AP — Choosing Your Failure Mode</h2>
+          <h2 id={h["cp-vs-ap-choosing-your-failure-mode"]} className="sd-h2">CP vs. AP — Choosing Your Failure Mode</h2>
 
           <div className="sd-prose">
             <p>
@@ -402,7 +405,7 @@ export default function Concept03() {
           <p className="sd-eyebrow">
             Refining the C
           </p>
-          <h2 className="sd-h2">The Spectrum of Consistency Models</h2>
+          <h2 id={h["the-spectrum-of-consistency-models"]} className="sd-h2">The Spectrum of Consistency Models</h2>
 
           <div className="sd-prose">
             <p>
@@ -576,7 +579,7 @@ export default function Concept03() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Beyond The Partition</p>
-          <h2 className="sd-h2">PACELC: The Trade-off That Never Fully Goes Away</h2>
+          <h2 id={h["pacelc-the-trade-off-that-never-fully-goes-away"]} className="sd-h2">PACELC: The Trade-off That Never Fully Goes Away</h2>
 
           <div className="sd-prose">
             <p>
@@ -622,7 +625,7 @@ export default function Concept03() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Terms</p>
-          <h2 className="sd-h2">The Vocabulary Of The Trade-off</h2>
+          <h2 id={h["the-vocabulary-of-the-trade-off"]} className="sd-h2">The Vocabulary Of The Trade-off</h2>
 
           <div className="sd-grid-2">
             {terms.map((t) => (
@@ -638,7 +641,7 @@ export default function Concept03() {
           <p className="sd-eyebrow">
             Under the Hood
           </p>
-          <h2 className="sd-h2">Quorum: How a Node Knows to Say No</h2>
+          <h2 id={h["quorum-how-a-node-knows-to-say-no"]} className="sd-h2">Quorum: How a Node Knows to Say No</h2>
 
           <div className="sd-prose">
             <p>
@@ -726,7 +729,7 @@ export default function Concept03() {
           <p className="sd-eyebrow">
             Real-World Example
           </p>
-          <h2 className="sd-h2">A Banking Application Under Partition</h2>
+          <h2 id={h["a-banking-application-under-partition"]} className="sd-h2">A Banking Application Under Partition</h2>
 
           <div className="sd-prose">
             <p>
@@ -779,7 +782,7 @@ export default function Concept03() {
           <p className="sd-eyebrow">
             The AP Side
           </p>
-          <h2 className="sd-h2">Conflict Resolution When Replicas Diverge</h2>
+          <h2 id={h["conflict-resolution-when-replicas-diverge"]} className="sd-h2">Conflict Resolution When Replicas Diverge</h2>
 
           <div className="sd-prose">
             <p>
@@ -873,19 +876,19 @@ export default function Concept03() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Seen In The Wild</p>
-          <h2 className="sd-h2">Which Side Real Systems Picked</h2>
+          <h2 id={h["which-side-real-systems-picked"]} className="sd-h2">Which Side Real Systems Picked</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Key Points</p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints} columns={2} />
         </div>
 
         <div className="sd-section">
           <p className="sd-eyebrow">Common Mistakes</p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -895,7 +898,7 @@ export default function Concept03() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Try It Yourself</p>
-          <h2 className="sd-h2">Two Features, Two Failure Modes</h2>
+          <h2 id={h["two-features-two-failure-modes"]} className="sd-h2">Two Features, Two Failure Modes</h2>
 
           <div className="sd-callout sd-callout-accent">
             Think of two features in the same app: one where wrong data would genuinely upset you (a bank balance) and one where slightly stale data wouldn&rsquo;t bother you (a follower count). For each, write down whether you&rsquo;d rather it go <strong className="sd-strong">briefly unavailable</strong> or <strong className="sd-strong">briefly show an outdated number</strong> during a network hiccup — you just picked CP for one and AP for the other, inside a single product.
@@ -904,7 +907,7 @@ export default function Concept03() {
 
         <div className="sd-section">
           <p className="sd-eyebrow">Summary</p>
-          <h2 className="sd-h2">Choose The Failure You Can Live With</h2>
+          <h2 id={h["choose-the-failure-you-can-live-with"]} className="sd-h2">Choose The Failure You Can Live With</h2>
 
           <div className="sd-callout sd-callout-green">
             Partitions are not a scenario you opt into, so every distributed system already has an answer for them — the only question is whether that answer was chosen deliberately. Pick CP where being wrong is worse than being down, AP where being down is worse than being briefly wrong, and pick it per workflow rather than once for the whole system. These constraints form the basis for database replication strategies and distributed transaction patterns — topics covered in the concepts ahead.

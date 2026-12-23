@@ -1,4 +1,4 @@
-/* Run: npm test
+/* Run: pnpm test
    No framework on purpose — the thing worth protecting is which concept the
    dashboard points at next, and that is pure array logic over two slug lists. */
 

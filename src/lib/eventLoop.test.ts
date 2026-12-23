@@ -1,4 +1,4 @@
-/* Run: npm test
+/* Run: pnpm test
    The answers and the walkthrough steps are hand-written, so the one thing that
    can be wrong is the thing the page teaches. Each snippet is executed here with
    a captured console and checked against the answer the board marks, and against

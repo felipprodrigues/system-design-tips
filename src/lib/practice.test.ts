@@ -1,4 +1,4 @@
-/* Run: npm test
+/* Run: pnpm test
    The answers and the walkthroughs are hand-written: run each snippet and check
    the board, the tile pool and the walkthrough all agree with what it really prints. */
 

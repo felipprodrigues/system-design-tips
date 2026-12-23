@@ -12,6 +12,9 @@ import {
 } from "@/components";
 import type { QuizCard } from "@/components";
 import type { KindNode, NamedStep, PathStep } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["request-lifecycle"];
 
 /* Single source for every term on this page: the inline <T> tooltips and the
    Key terms glossary both read from here, so the two can't drift apart. */
@@ -200,7 +203,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Why This Exists
           </p>
-          <h2 className="sd-h2">Why This Concept Comes First</h2>
+          <h2 id={h["why-this-concept-comes-first"]} className="sd-h2">Why This Concept Comes First</h2>
           <MarkerList mark="▸" color="var(--sd-accent)" items={whyThisExists} />
         </div>
 
@@ -219,7 +222,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Think Of It Like
           </p>
-          <h2 className="sd-h2">An Office Building With No Directory</h2>
+          <h2 id={h["an-office-building-with-no-directory"]} className="sd-h2">An Office Building With No Directory</h2>
 
           <div className="sd-prose">
             <p>
@@ -235,7 +238,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             The Map
           </p>
-          <h2 className="sd-h2">The Chain of Systems Behind One Request</h2>
+          <h2 id={h["the-chain-of-systems-behind-one-request"]} className="sd-h2">The Chain of Systems Behind One Request</h2>
 
           <div className="sd-figure" style={{ overflowX: "auto" }}>
             <svg
@@ -310,7 +313,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             End to End
           </p>
-          <h2 className="sd-h2">The Request Lifecycle</h2>
+          <h2 id={h["the-request-lifecycle"]} className="sd-h2">The Request Lifecycle</h2>
 
           <div className="sd-stack">
             {lifecycleSteps.map((step, i) => (
@@ -335,7 +338,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Key Terms
           </p>
-          <h2 className="sd-h2">The Vocabulary of a Round Trip</h2>
+          <h2 id={h["the-vocabulary-of-a-round-trip"]} className="sd-h2">The Vocabulary of a Round Trip</h2>
 
           <div className="sd-stack">
             {Object.values(terms).map((t) => (
@@ -351,7 +354,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Request / Response
           </p>
-          <h2 className="sd-h2">Two Trips Through the Same Stack</h2>
+          <h2 id={h["two-trips-through-the-same-stack"]} className="sd-h2">Two Trips Through the Same Stack</h2>
 
           <div style={{ background: "var(--sd-surface)", border: "1px solid var(--sd-border)", borderRadius: 12, padding: "24px 20px", marginBottom: 16 }}>
             <p style={{ fontSize: 11, color: "var(--sd-muted)", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 16, textAlign: "center" }}>
@@ -402,7 +405,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Worked Example
           </p>
-          <h2 className="sd-h2">The Anatomy of a Request Path</h2>
+          <h2 id={h["the-anatomy-of-a-request-path"]} className="sd-h2">The Anatomy of a Request Path</h2>
 
           <div className="sd-prose">
             <p>
@@ -424,7 +427,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Trade-offs
           </p>
-          <h2 className="sd-h2">Limitations and Bottlenecks</h2>
+          <h2 id={h["limitations-and-bottlenecks"]} className="sd-h2">Limitations and Bottlenecks</h2>
 
           <div className="sd-prose">
             <p>
@@ -467,7 +470,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Seen In The Wild
           </p>
-          <h2 className="sd-h2">Products Built To Shorten This Chain</h2>
+          <h2 id={h["products-built-to-shorten-this-chain"]} className="sd-h2">Products Built To Shorten This Chain</h2>
           <MarkerList mark="▪" color="var(--sd-teal)" items={seenInTheWild} columns={2} />
         </div>
 
@@ -475,7 +478,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Key Points
           </p>
-          <h2 className="sd-h2">What To Carry Forward</h2>
+          <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
           <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints} />
         </div>
 
@@ -483,7 +486,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Common Mistakes
           </p>
-          <h2 className="sd-h2">Where This Usually Goes Wrong</h2>
+          <h2 id={h["where-this-usually-goes-wrong"]} className="sd-h2">Where This Usually Goes Wrong</h2>
           <MarkerList mark="✕" color="var(--sd-danger)" bg="var(--sd-danger-wash)" items={commonMistakes} columns={2} />
 
           <blockquote style={{ borderLeft: "2px solid var(--sd-teal)", padding: "2px 0 2px 16px", margin: "20px 0 0", fontSize: 14, lineHeight: 1.75, color: "var(--sd-text)", fontStyle: "italic" }}>
@@ -495,7 +498,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Try It Yourself
           </p>
-          <h2 className="sd-h2">Watch The Chain In Your Own Browser</h2>
+          <h2 id={h["watch-the-chain-in-your-own-browser"]} className="sd-h2">Watch The Chain In Your Own Browser</h2>
 
           <div className="sd-callout sd-callout-accent">
             Open your browser&rsquo;s developer tools, go to the Network tab, and reload any page. Click the very first request and look at the timing breakdown, you should see separate numbers for <strong className="sd-strong">DNS lookup</strong>, <strong className="sd-strong">initial connection</strong> (TCP), <strong className="sd-strong">SSL</strong> (TLS), and <strong className="sd-strong">waiting for the server</strong> (often labeled TTFB). Notice how much time is spent before the server even starts working on your request.
@@ -506,7 +509,7 @@ export default function Concept07() {
           <p className="sd-eyebrow">
             Summary
           </p>
-          <h2 className="sd-h2">The Map Before the Scale</h2>
+          <h2 id={h["the-map-before-the-scale"]} className="sd-h2">The Map Before the Scale</h2>
 
           <div className="sd-callout sd-callout-green">
             The lifecycle of a request is the fundamental flow that every system designer must map out to identify potential points of failure. Understanding this flow is the prerequisite for designing systems that handle scale, which we will address next by analyzing{" "}

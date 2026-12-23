@@ -1,5 +1,5 @@
 /*
- * Design tokens for the System Design roadmap.
+ * Design tokens for System Design Bits.
  * These extend shadcn's CSS variables with roadmap-specific values.
  */
 
@@ -13,6 +13,7 @@
 
   --sd-accent:   #4c6ef5;
   --sd-accent-wash: rgba(76, 110, 245, 0.12);
+  --sd-accent-text: #708bf7;
   --sd-teal:     #7f93f2;
   --sd-green:    #9db0f7;
   --sd-amber:    #6a76a3;
@@ -44,6 +45,13 @@
   --sd-text:     #e9e9ea;
   --sd-muted:    #8a8a8f;
 
+  --sd-code-keyword: #569cd6;
+  --sd-code-string:  #ce9178;
+  --sd-code-number:  #b5cea8;
+  --sd-code-comment: #6a9955;
+  --sd-code-fn:      #dcdcaa;
+  --sd-code-tag:     #4ec9b0;
+
   --sd-font: var(--font-body), system-ui, -apple-system, sans-serif;
   --sd-font-display: var(--font-display), var(--sd-font);
   --sd-font-mono: var(--font-mono), 'SF Mono', 'Fira Code', monospace;
@@ -51,6 +59,10 @@
   --sd-page-max:   900px;
   --sd-page-pad-x: 24px;
   --sd-page-pad-y: 56px;
+  --sd-page-wide:  1120px;
+  --sd-chrome-h:   56px;
+  --sd-z-header:   20;
+  --sd-z-skip:     30;
 
   --sd-radius-xs:   4px;
   --sd-radius-sm:   8px;
@@ -70,6 +82,7 @@
 
   --sd-accent:   #4c6ef5;
   --sd-accent-wash: rgba(76, 110, 245, 0.1);
+  --sd-accent-text: #3952b8;
   --sd-teal:     #3f4f9e;
   --sd-green:    #2b4fe0;
   --sd-amber:    #5c6480;
@@ -90,4 +103,11 @@
 
   --sd-text:     #17181c;
   --sd-muted:    #6b6c72;
+
+  --sd-code-keyword: #0000ff;
+  --sd-code-string:  #a31515;
+  --sd-code-number:  #046a44;
+  --sd-code-comment: #00701a;
+  --sd-code-fn:      #6f5522;
+  --sd-code-tag:     #800000;
 }

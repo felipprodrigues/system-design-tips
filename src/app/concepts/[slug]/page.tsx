@@ -1,5 +1,6 @@
 import ConceptRail from "@/components/Concept/ConceptRail";
 import { Breadcrumb, ConceptLayout, PageNav } from "@/design-system";
+import { headings, type ConceptHeading } from "@/concepts/headings";
 import { bySlug, getConceptNav, groups } from "@/lib/concepts";
 import { conceptMetadata } from "@/lib/seo";
 
@@ -26,12 +27,13 @@ export default async function ConceptPage({ params }: PageProps<"/concepts/[slug
   const { default: ConceptBody } = await import(`../../../concepts/${slug}.tsx`);
   const nav = getConceptNav(slug);
   const { concept } = bySlug.get(slug)!;
+  const toc = (headings as Record<string, readonly ConceptHeading[]>)[slug]?.filter((h) => h.toc !== false);
 
   return (
     <>
       <Breadcrumb section={nav.sectionTitle} concept={concept.title} />
 
-      <ConceptLayout rail={<ConceptRail slug={slug} />}>
+      <ConceptLayout rail={<ConceptRail slug={slug} />} toc={toc}>
         <ConceptBody />
       </ConceptLayout>
 

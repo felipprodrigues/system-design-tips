@@ -63,4 +63,3 @@ export { default as MarkerList } from "@/components/MarkerList/MarkerList";
 export { default as Term } from "@/components/Term/Term";
 export { default as DeepDiveButton } from "@/components/Button/DeepDiveButton";
 export { default as ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
-export { default as ProgressRing } from "@/components/Dashboard/ProgressRing";

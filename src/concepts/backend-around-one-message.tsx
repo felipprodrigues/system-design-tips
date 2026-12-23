@@ -26,6 +26,9 @@ import type { QuizCard } from "@/components";
 import type { LifelinesProps, Point, Rect } from "@/design-system";
 import { hl } from "@/lib/highlight";
 import type { ArrowProps, BoxProps, CapstoneStage, IconLane, Placed, SequenceMessageProps, StagedNode } from "./types";
+import { headingIds } from "./headings";
+
+const h = headingIds["backend-around-one-message"];
 
 const quizCards: QuizCard[] = [
   {
@@ -724,7 +727,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">The Shape Of It</p>
-        <h2 className="sd-h2">Why The Phones Can&rsquo;t Just Talk To Each Other</h2>
+        <h2 id={h["why-the-phones-cant-just-talk-to-each-other"]} className="sd-h2">Why The Phones Can&rsquo;t Just Talk To Each Other</h2>
 
         <div className="sd-prose">
           <p>
@@ -787,7 +790,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Interactive</p>
-        <h2 className="sd-h2">Watch The Backend Grow, One Piece At A Time</h2>
+        <h2 id={h["watch-the-backend-grow-one-piece-at-a-time"]} className="sd-h2">Watch The Backend Grow, One Piece At A Time</h2>
 
         <div className="sd-prose" style={{ marginBottom: 16 }}>
           <p>
@@ -808,7 +811,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">The Walkthrough</p>
-        <h2 className="sd-h2">Ten Pieces, And What Each One Charges</h2>
+        <h2 id={h["ten-pieces-and-what-each-one-charges"]} className="sd-h2">Ten Pieces, And What Each One Charges</h2>
 
         <PieceCarousel />
 
@@ -822,7 +825,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Worked Example</p>
-        <h2 className="sd-h2">Asking, Versus Being Told</h2>
+        <h2 id={h["asking-versus-being-told"]} className="sd-h2">Asking, Versus Being Told</h2>
 
         <div className="sd-prose">
           <p>
@@ -878,7 +881,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Worked Example</p>
-        <h2 className="sd-h2">The Locked Phone, And Whose Outage It Is</h2>
+        <h2 id={h["the-locked-phone-and-whose-outage-it-is"]} className="sd-h2">The Locked Phone, And Whose Outage It Is</h2>
 
         <div className="sd-prose">
           <p>
@@ -935,7 +938,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Worked Example</p>
-        <h2 className="sd-h2">Ten Servers, And The One Holding The Socket</h2>
+        <h2 id={h["ten-servers-and-the-one-holding-the-socket"]} className="sd-h2">Ten Servers, And The One Holding The Socket</h2>
 
         <div className="sd-prose">
           <p>
@@ -981,7 +984,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Worked Example</p>
-        <h2 className="sd-h2">Thirty Seconds Late, And Every Dashboard Green</h2>
+        <h2 id={h["thirty-seconds-late-and-every-dashboard-green"]} className="sd-h2">Thirty Seconds Late, And Every Dashboard Green</h2>
 
         <div className="sd-prose">
           <p>
@@ -1015,7 +1018,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Recap</p>
-        <h2 className="sd-h2">The Whole Path</h2>
+        <h2 id={h["the-whole-path"]} className="sd-h2">The Whole Path</h2>
 
         <div className="sd-prose" style={{ marginBottom: 16 }}>
           <p>
@@ -1052,7 +1055,7 @@ export default function Concept02BackendAroundOneMessage() {
 
       <div className="sd-section">
         <p className="sd-eyebrow">Key Points</p>
-        <h2 className="sd-h2">What To Carry Forward</h2>
+        <h2 id={h["what-to-carry-forward"]} className="sd-h2">What To Carry Forward</h2>
         <MarkerList mark="✓" color="var(--sd-green)" items={keyPoints.map(hl)} columns={2} />
       </div>
 

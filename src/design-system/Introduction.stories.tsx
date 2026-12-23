@@ -51,7 +51,7 @@ function Introduction() {
       <Section eyebrow="Testing" title="Every story is a test">
         <Prose>
           <p>
-            <code>npm test</code> runs each story in jsdom through Vitest, including its <code>play</code> function,
+            <code>pnpm test</code> runs each story in jsdom through Vitest, including its <code>play</code> function,
             so an interaction written once in Storybook is asserted in CI. Foundation catalogs are checked against the
             stylesheets, so a token or class added without documentation fails the build.
           </p>
